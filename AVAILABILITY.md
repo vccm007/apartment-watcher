@@ -1,6 +1,6 @@
 # Reveal on the Lake: available apartments
 
-Last change Mon Dec 21, 7:54 AM CST · 41 apartments in 9 layouts · [floor plans page](https://revealonthelake.com/floorplans/)
+Last change Mon Dec 21, 3:12 PM CST · 41 apartments in 9 layouts · [floor plans page](https://revealonthelake.com/floorplans/)
 
 Checked about every 5 minutes; this page only changes when the listings do.
 
@@ -15,7 +15,7 @@ Checked about every 5 minutes; this page only changes when the listings do.
 | [A7T](#a7t) | 1 bd / 1 ba | 792 | $1,431-$1,566 | 4 |
 | [B1](#b1) | 2 bd / 2 ba | 1,015 | $1,674-$1,902 | 4 |
 | [B2T](#b2t) | 2 bd / 1 ba | 1,042 | $1,840 | 1 |
-| [B5](#b5) | 2 bd / 2 ba | 1,247 | $1,981-$2,200 | 2 |
+| [B5](#b5) | 2 bd / 2 ba | 1,247 | $2,001-$2,220 | 2 |
 | [C2T](#c2t) | 3 bd / 2 ba | 1,517 | $2,479-$2,544 | 2 |
 
 ## A1
@@ -106,12 +106,12 @@ Checked about every 5 minutes; this page only changes when the listings do.
 
 ## B5
 
-2 bd / 2 ba · 1,247 sq ft · $1,981-$2,200 · 2 apartments · [layout page](https://revealonthelake.com/floorplans/b5/)
+2 bd / 2 ba · 1,247 sq ft · $2,001-$2,220 · 2 apartments · [layout page](https://revealonthelake.com/floorplans/b5/)
 
 | Apartment | Building | Rent | Move-in | Special | Listed since |
 |---|---|---|---|---|---|
-| [#5304](https://revealonthelake.com/floorplans/unit-61bae66906e904c7ea6a8c05d3506364/) | 5 | $1,981 | Now | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
-| [#5103](https://revealonthelake.com/floorplans/unit-d2489deef842ca8c56ec921e6e34b235/) | 5 | $2,200 | Now | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
+| [#5304](https://revealonthelake.com/floorplans/unit-61bae66906e904c7ea6a8c05d3506364/) | 5 | $2,001 | Now | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
+| [#5103](https://revealonthelake.com/floorplans/unit-d2489deef842ca8c56ec921e6e34b235/) | 5 | $2,220 | Now | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
 
 ## C2T
 
