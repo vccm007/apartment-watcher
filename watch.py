@@ -49,6 +49,9 @@ PROPERTY_NAME = os.environ.get("PROPERTY_NAME", "Reveal on the Lake")
 LOCAL_TZ = ZoneInfo(os.environ.get("LOCAL_TZ", "America/Chicago"))
 # Only alert for these layouts (comma-separated titles, e.g. "B1,B5,C2T"). Empty = all.
 ALERT_LAYOUTS = {s.strip().upper() for s in os.environ.get("ALERT_LAYOUTS", "").split(",") if s.strip()}
+# Only alert for these bedroom counts (comma-separated, 0 = studio, e.g. "1,2"). Empty = all.
+# A layout whose bedroom count is unknown always alerts, so nothing is missed.
+ALERT_BEDROOMS = {int(s) for s in os.environ.get("ALERT_BEDROOMS", "").split(",") if s.strip().isdigit()}
 ALERT_PRIORITY = int(os.environ.get("ALERT_PRIORITY") or 4)  # ntfy: 3 default, 4 high, 5 urgent
 GONE_AFTER_CHECKS = int(os.environ.get("GONE_AFTER_CHECKS") or 3)
 FAIL_ALERT_AFTER = timedelta(hours=float(os.environ.get("FAIL_ALERT_AFTER_HOURS") or 2))
@@ -162,6 +165,7 @@ def parse(html: str) -> Snapshot:
             "floorplan_id": pid,
             "floorplan": _clean(u.get("floorplan_title")) or plans.get(pid, {}).get("title") or "?",
             "building": _clean(u.get("building")) or None,
+            "bedrooms": _int(u.get("bedrooms")),
             "rent": _int(u.get("rent_min")),
             "available": _clean(u.get("available_display")).removeprefix("Available ") or None,
             "special": short_special(u.get("specials")),
@@ -361,6 +365,12 @@ def build_alerts(snap: Snapshot, fresh: list[str], relisted: set[str],
         p = snap.plans.get(pid) or {"title": snap.units[keys[0]]["floorplan"], "slug": None}
         if ALERT_LAYOUTS and p["title"].upper() not in ALERT_LAYOUTS:
             print(f"  skipped (not in ALERT_LAYOUTS): {p['title']}")
+            continue
+        beds = p.get("bedrooms")
+        if beds is None and keys:
+            beds = snap.units[keys[0]].get("bedrooms")
+        if ALERT_BEDROOMS and beds is not None and beds not in ALERT_BEDROOMS:
+            print(f"  skipped ({beds} bedrooms, not in ALERT_BEDROOMS): {p['title']}")
             continue
         units = [snap.units[k] for k in keys]
         total = sum(1 for u in snap.units.values() if u["floorplan_id"] == pid)

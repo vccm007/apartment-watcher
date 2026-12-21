@@ -57,6 +57,8 @@ In `.github/workflows/watch.yml`:
 
 - `cron`: how often to check. GitHub's minimum is every 5 minutes (`*/5 * * * *`), and
   scheduled runs can start a few minutes late.
+- `ALERT_BEDROOMS`: only alert for these bedroom counts. Set to `"1,2"`: 1- and 2-bedroom
+  apartments, including in layouts that have never been listed before. `""` means all.
 - `ALERT_LAYOUTS`: only alert for these layouts, e.g. `"B1,B5,C2T"`. Empty means all.
   AVAILABILITY.md always lists everything.
 - `ALERT_PRIORITY`: `4` (high, the default) or `5` (urgent: on Android, a longer vibration

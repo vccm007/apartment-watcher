@@ -329,6 +329,31 @@ class WatchTest(unittest.TestCase):
         [a] = self.take()
         self.assertIn("B1", a["title"])
 
+    def test_alert_bedrooms_filter(self):
+        # new apartments in a 1-bed (A1), 2-bed (B1) and 3-bed (C2T) layout
+        self.baseline(without([apts("A1")[0], apts("B1")[0], apts("C2T")[0]]))
+        with mock.patch.object(watch, "ALERT_BEDROOMS", {1, 2}):
+            self.run_with()
+        titles = sorted(a["title"] for a in self.take())
+        self.assertEqual(len(titles), 2)
+        self.assertIn("A1", titles[0])
+        self.assertIn("B1", titles[1])
+
+    def test_alert_bedrooms_filter_covers_new_layouts(self):
+        self.baseline()
+        data = copy.deepcopy(FIXTURE)
+        two_bed = dict(data["units"][0], apartment_number="88001", floorplan_id=77,
+                       floorplan_title="B9", bedrooms="2")
+        three_bed = dict(data["units"][0], apartment_number="88002", floorplan_id=78,
+                         floorplan_title="C9", bedrooms="3")
+        data["units"] += [two_bed, three_bed]
+        data["floorplans"] += [dict(data["floorplans"][0], id=77, slug="b9", title="B9", bedrooms="2"),
+                               dict(data["floorplans"][0], id=78, slug="c9", title="C9", bedrooms="3")]
+        with mock.patch.object(watch, "ALERT_BEDROOMS", {1, 2}):
+            self.run_with(data)
+        [a] = self.take()
+        self.assertEqual(a["title"], "New layout at Reveal on the Lake: B9")
+
     def test_apartment_with_unknown_layout_still_alerts(self):
         self.baseline()
         data = copy.deepcopy(FIXTURE)
