@@ -2,11 +2,11 @@ name: Watch floor plans
 
 on:
   schedule:
-    - cron: "17 * * * *"   # every hour, at :17 past (UTC)
-  workflow_dispatch:        # lets you run it by hand from the Actions tab
+    - cron: "11,41 * * * *"   # every 30 minutes (UTC); GitHub may start runs a few minutes late
+  workflow_dispatch:          # run by hand: Actions tab -> Watch floor plans -> Run workflow
 
 permissions:
-  contents: write           # to save state and AVAILABILITY.md back to the repo
+  contents: write             # to save state and AVAILABILITY.md back to the repo
 
 concurrency:
   group: watch
@@ -17,22 +17,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install -r requirements.txt
 
-      - name: Check for new layouts
+      - name: Check for new apartments
         env:
-          # Your private ntfy topic: subscribe to this exact name in the ntfy app.
-          # Keep this repository private: anyone who knows the topic can read the alerts.
-          NTFY_TOPIC: reveal-layouts-24f3dd0da478
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}   # Settings -> Secrets and variables -> Actions
           PAGE_URL: https://revealonthelake.com/floorplans/
           PROPERTY_NAME: Reveal on the Lake
+          ALERT_LAYOUTS: ""        # e.g. "B1,B5,C2T" to only get alerts for those layouts
+          ALERT_PRIORITY: "4"      # ntfy priority: 4 = high, 5 = urgent
         run: python watch.py
 
       - name: Save state
@@ -41,5 +41,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
           git add state/floorplans.json $(ls AVAILABILITY.md 2>/dev/null)
-          git diff --cached --quiet || git commit -m "Update availability"
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Update availability"
+          for i in 1 2 3 4 5; do
+            git push -q && exit 0
+            sleep $((i * 3))
+            # someone else pushed meanwhile: replay our state commit on top, our state wins
+            git pull -q --rebase -X theirs origin main || git rebase --abort
+          done
+          echo "::error::Could not save state after 5 attempts"
+          exit 1

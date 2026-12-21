@@ -4,19 +4,36 @@ The Reveal on the Lake site (Jonah Digital floor plan widget) embeds every liste
 floor plan and every available apartment as JSON in
 <script id="jd-fp-data-script-app">. The page only lists layouts that currently
 have apartments available, so layouts and apartments come and go. We alert on:
-  * a layout never seen before, or one that comes back after dropping off
-  * an apartment never seen before, or one that is listed again after dropping off
+  * an apartment never seen before, or one listed again after it was gone
+  * a layout never seen before, or one listed again after it was gone
 
-Every run also rewrites AVAILABILITY.md: all listed layouts and their apartments.
-State lives in state/floorplans.json. The workflow commits both files back.
+Guards against false alerts:
+  * something only counts as gone after it is missing for GONE_AFTER_CHECKS
+    checks in a row, so a one-off blip in the site's data can't cause a
+    "listed again" alert
+  * a sudden drop of more than half the listings is treated as a data glitch
+  * if most apartments suddenly look brand new (the site renumbered them), we
+    re-sync quietly and send one note instead of a flood of alerts
+  * a failed or malformed fetch never changes the saved state
+
+Alerts are queued in the state file and only removed once ntfy accepts them, so a
+brief ntfy outage delays an alert instead of losing it.
+
+Every run also refreshes AVAILABILITY.md (all listed layouts and apartments).
+State lives in state/floorplans.json. The workflow commits both files back when
+they change.
 """
 
+from __future__ import annotations
+
+import hashlib
 import json
 import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -24,19 +41,47 @@ import requests
 
 import notify
 
+# ------------------------------------------------------------------ settings
+
 PAGE_URL = os.environ.get("PAGE_URL", "https://revealonthelake.com/floorplans/")
 SITE_ROOT = re.match(r"https?://[^/]+", PAGE_URL).group(0)
 PROPERTY_NAME = os.environ.get("PROPERTY_NAME", "Reveal on the Lake")
 LOCAL_TZ = ZoneInfo(os.environ.get("LOCAL_TZ", "America/Chicago"))
+# Only alert for these layouts (comma-separated titles, e.g. "B1,B5,C2T"). Empty = all.
+ALERT_LAYOUTS = {s.strip().upper() for s in os.environ.get("ALERT_LAYOUTS", "").split(",") if s.strip()}
+ALERT_PRIORITY = int(os.environ.get("ALERT_PRIORITY") or 4)  # ntfy: 3 default, 4 high, 5 urgent
+GONE_AFTER_CHECKS = int(os.environ.get("GONE_AFTER_CHECKS") or 3)
+FAIL_ALERT_AFTER = timedelta(hours=float(os.environ.get("FAIL_ALERT_AFTER_HOURS") or 2))
+REPO = os.environ.get("GITHUB_REPOSITORY", "")  # set by GitHub Actions, e.g. "owner/repo"
+
+NEW_BADGE_DAYS = 3        # how long an apartment shows 🆕 in AVAILABILITY.md
+MAX_UNITS_IN_ALERT = 8    # apartments listed in one alert before "+N more"
+MAX_PENDING = 50          # undelivered alerts kept for retry
+GLITCH_DROP_RATIO = 0.5   # a drop below half the listed apartments is treated as a glitch...
+GLITCH_MIN_LISTED = 6     # ...when at least this many were listed
+GLITCH_ACCEPT_AFTER = 12  # ...unless it persists this many checks in a row
+RESYNC_NEW_RATIO = 0.8    # if this share of listed apartments is brand new, re-sync quietly
+RESYNC_MIN_KNOWN = 10
+
 ROOT = Path(__file__).parent
 STATE_FILE = ROOT / "state" / "floorplans.json"
 REPORT_FILE = ROOT / "AVAILABILITY.md"
-NEW_BADGE_DAYS = 3  # how long an apartment counts as "new" in AVAILABILITY.md
-MAX_UNITS_IN_ALERT = 8
 DATA_RE = re.compile(r'<script[^>]*id="jd-fp-data-script-app"[^>]*>(.*?)</script>', re.S)
+USER_AGENT = "Mozilla/5.0 (compatible; apartment-watcher/2.0)"
 
 
-# ---------------------------------------------------------------- fetching
+class DataError(RuntimeError):
+    """The page loaded but its data can't be trusted."""
+
+
+@dataclass
+class Snapshot:
+    plans: dict[str, dict]
+    units: dict[str, dict]
+    lease_url: str | None
+
+
+# ------------------------------------------------------------------ fetching
 
 def _int(v):
     try:
@@ -45,76 +90,112 @@ def _int(v):
         return None
 
 
-def fetch() -> tuple[dict[str, dict], dict[str, dict]]:
-    # A few quick retries: the site sometimes doesn't answer a single connection attempt.
+def _clean(v) -> str:
+    return re.sub(r"\s+", " ", str(v or "")).strip()
+
+
+def fetch_html() -> str:
+    """Fetch the page, retrying connection problems and server errors."""
+    last = None
     for attempt in range(4):
         try:
-            resp = requests.get(
-                PAGE_URL,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; apartment-watcher/1.0)"},
-                timeout=(15, 60),
-            )
-            resp.raise_for_status()
-            break
+            resp = requests.get(PAGE_URL, headers={"User-Agent": USER_AGENT}, timeout=(15, 45))
+            if resp.status_code < 500:
+                resp.raise_for_status()
+                return resp.text
+            last = requests.HTTPError(f"{resp.status_code} Server Error for url: {resp.url}")
         except (requests.ConnectionError, requests.Timeout) as exc:
-            if attempt == 3:
-                raise
-            print(f"  attempt {attempt + 1} failed ({type(exc).__name__}), retrying")
+            last = exc
+        if attempt < 3:
+            print(f"  fetch attempt {attempt + 1} failed ({type(last).__name__}), retrying")
             time.sleep(10 * (attempt + 1))
-    m = DATA_RE.search(resp.text)
-    if not m:
-        raise RuntimeError("floor plan data block not found: the site layout may have changed")
-    data = json.loads(m.group(1))
+    raise last
 
-    plans = {}
+
+def short_special(specials) -> str | None:
+    """'6 weeks free on 12 to 15 month leases. Terms & ...' -> '6 weeks free on 12 to 15 month leases'"""
+    names = []
+    for s in specials or []:
+        name = _clean(s.get("name") if isinstance(s, dict) else s)
+        name = re.split(r"(?<=[a-z0-9])\.\s", name, maxsplit=1)[0].rstrip(".")
+        if name and name not in names:
+            names.append(name)
+    return "; ".join(names) or None
+
+
+def parse(html: str) -> Snapshot:
+    m = DATA_RE.search(html)
+    if not m:
+        raise DataError("floor plan data block not found: the site may have changed or blocked the request")
+    try:
+        data = json.loads(m.group(1))
+    except json.JSONDecodeError as exc:
+        raise DataError(f"floor plan data is not valid JSON: {exc}") from exc
+
+    plans: dict[str, dict] = {}
     for fp in data.get("floorplans") or []:
+        if fp.get("id") is None:
+            continue
         plans[str(fp["id"])] = {
-            "title": fp.get("title") or fp.get("slug") or f"Plan {fp['id']}",
+            "title": _clean(fp.get("title") or fp.get("slug") or f"Plan {fp['id']}"),
             "slug": fp.get("slug"),
-            "bedrooms": fp.get("bedrooms"),
-            "bathrooms": fp.get("bathrooms"),
-            "square_feet": fp.get("square_feet"),
-            "rent_min": fp.get("rent_min"),
-            "rent_max": fp.get("rent_max"),
-            "available_units": fp.get("availability_count"),
+            "bedrooms": _int(fp.get("bedrooms")),
+            "bathrooms": _clean(fp.get("bathrooms")),
+            "square_feet": _int(fp.get("square_feet")),
+            "rent_min": _int(fp.get("rent_min")),
+            "rent_max": _int(fp.get("rent_max")),
+            "available_units": _int(fp.get("availability_count")) or 0,
         }
     if not plans:
-        raise RuntimeError("page loaded but listed no floor plans")
+        raise DataError("page loaded but listed no floor plans")
 
-    units = {}
+    units: dict[str, dict] = {}
     for u in data.get("units") or []:
-        key = str(u.get("apartment_number") or u["id"])
+        key = _clean(u.get("apartment_number")) or (f"id-{u['id']}" if u.get("id") is not None else "")
+        if not key:
+            continue
+        if key in units:  # never seen, but don't let a duplicate number hide an apartment
+            key = f"{key}-{u.get('id')}"
+        pid = str(u.get("floorplan_id"))
         units[key] = {
-            "apartment": key,
-            "floorplan_id": str(u.get("floorplan_id")),
-            "floorplan": u.get("floorplan_title"),
-            "building": u.get("building"),
+            "apartment": _clean(u.get("apartment_number")) or key,
+            "floorplan_id": pid,
+            "floorplan": _clean(u.get("floorplan_title")) or plans.get(pid, {}).get("title") or "?",
+            "building": _clean(u.get("building")) or None,
             "rent": _int(u.get("rent_min")),
-            "available": (u.get("available_display") or "").replace("Available ", "") or None,
+            "available": _clean(u.get("available_display")).removeprefix("Available ") or None,
+            "special": short_special(u.get("specials")),
             "url": SITE_ROOT + u["permalink"] if u.get("permalink") else None,
         }
-    return plans, units
+    expected = sum(p["available_units"] for p in plans.values())
+    if expected and not units:
+        raise DataError(f"floor plans report {expected} available apartments but none were listed")
+    if expected != len(units):
+        print(f"::notice::Layouts report {expected} available apartments, {len(units)} are listed")
+
+    lease_url = ((data.get("config") or {}).get("settings") or {}).get("lease_url") or None
+    return Snapshot(plans, units, lease_url)
 
 
-# ---------------------------------------------------------------- formatting
+# ------------------------------------------------------------------ formatting
 
 def plan_summary(p: dict) -> str:
     beds = p.get("bedrooms")
-    bed_txt = "Studio" if beds in ("0", 0) else f"{beds} bd"
-    parts = [f"{bed_txt} / {p.get('bathrooms')} ba"]
-    if _int(p.get("square_feet")):
-        parts.append(f"{_int(p['square_feet']):,} sq ft")
+    parts = ["Studio" if beds == 0 else f"{beds} bd" if beds is not None else "? bd"]
+    parts[0] += f" / {p.get('bathrooms') or '?'} ba"
+    if p.get("square_feet"):
+        parts.append(f"{p['square_feet']:,} sq ft")
     return " · ".join(parts)
 
 
 def rent_range(p: dict) -> str:
-    lo, hi = _int(p.get("rent_min")), _int(p.get("rent_max"))
-    if lo is None:
+    lo, hi = p.get("rent_min"), p.get("rent_max")
+    if not lo:
         return ""
     return f"${lo:,}" if not hi or hi == lo else f"${lo:,}-${hi:,}"
 
 
-def unit_line(u: dict) -> str:
+def unit_line(u: dict, relisted: bool = False) -> str:
     parts = [f"#{u['apartment']}"]
     if u.get("building"):
         parts.append(f"Bldg {u['building']}")
@@ -122,6 +203,8 @@ def unit_line(u: dict) -> str:
         parts.append(f"${u['rent']:,}")
     if u.get("available"):
         parts.append(u["available"])
+    if relisted:
+        parts.append("listed again")
     return " · ".join(parts)
 
 
@@ -133,7 +216,19 @@ def count_txt(n: int) -> str:
     return f"{n} apartment{'s' if n != 1 else ''}"
 
 
-# ---------------------------------------------------------------- state
+def anchor(title: str) -> str:
+    return re.sub(r"[^a-z0-9 _-]", "", title.lower()).replace(" ", "-")
+
+
+def report_url() -> str | None:
+    return f"https://github.com/{REPO}/blob/main/AVAILABILITY.md" if REPO else None
+
+
+def fmt_local(iso: str, fmt: str) -> str:
+    return datetime.fromisoformat(iso).astimezone(LOCAL_TZ).strftime(fmt)
+
+
+# ------------------------------------------------------------------ state
 
 def load_state() -> dict:
     return json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
@@ -141,163 +236,288 @@ def load_state() -> dict:
 
 def save_state(state: dict) -> None:
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    STATE_FILE.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
+    text = json.dumps(state, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    if not STATE_FILE.exists() or STATE_FILE.read_text() != text:
+        STATE_FILE.write_text(text)
 
 
-def merge(known: dict, current: dict, now: str) -> tuple[list[str], list[str]]:
-    """Update `known` in place. Return (new keys, returning keys)."""
+def merge(known: dict, current: dict, now: str, count_misses: bool = True) -> tuple[list[str], list[str]]:
+    """Fold the current listings into `known` (in place).
+
+    Returns (new keys, keys listed again after being gone). Something missing from
+    the page is only marked gone after GONE_AFTER_CHECKS checks in a row, and misses
+    are not counted at all when count_misses is False (suspected glitch).
+    """
     new, back = [], []
     for key, info in current.items():
         prev = known.get(key)
         if prev is None:
             new.append(key)
             known[key] = {**info, "first_seen": now, "listed_since": now, "listed": True}
-        else:
-            if not prev.get("listed", True):
-                back.append(key)
-                prev["listed_since"] = now
-                prev.pop("last_listed", None)
-                prev.pop("baseline", None)
-            prev.setdefault("listed_since", prev.get("first_seen", now))
-            known[key] = {**prev, **info, "listed": True}
-    for key, prev in known.items():
-        if key not in current and prev.get("listed", True):
-            prev["listed"] = False
-            prev["last_listed"] = now
+            continue
+        if not prev.get("listed", True):
+            back.append(key)
+            prev["listed_since"] = now
+            for k in ("last_listed", "baseline"):
+                prev.pop(k, None)
+        for k in ("missing_checks", "missing_since"):
+            prev.pop(k, None)
+        prev.setdefault("listed_since", prev.get("first_seen", now))
+        prev.update(info)
+        prev["listed"] = True
+    if count_misses:
+        for key, prev in known.items():
+            if key in current or not prev.get("listed", True):
+                continue
+            prev["missing_checks"] = prev.get("missing_checks", 0) + 1
+            prev.setdefault("missing_since", now)
+            if prev["missing_checks"] >= GONE_AFTER_CHECKS:
+                prev["listed"] = False
+                prev["last_listed"] = prev.pop("missing_since")
+                prev.pop("missing_checks")
     return new, back
 
 
-# ---------------------------------------------------------------- report
+# ------------------------------------------------------------------ report
 
-def write_report(plans: dict, units: dict, known_units: dict, now: datetime) -> None:
+def render_report(snap: Snapshot, known_units: dict, now: datetime) -> str:
+    """Markdown body of AVAILABILITY.md, without the 'updated' line."""
     by_plan: dict[str, list[dict]] = {}
-    for key, u in units.items():
-        by_plan.setdefault(u["floorplan_id"], []).append({**u, **known_units.get(key, {})})
+    for key, u in snap.units.items():
+        by_plan.setdefault(u["floorplan_id"], []).append({**known_units.get(key, {}), **u})
+    plans = dict(snap.plans)
+    for pid, us in by_plan.items():  # apartments whose layout isn't in the layout list
+        plans.setdefault(pid, {"title": us[0]["floorplan"], "slug": None})
 
-    def sort_key(item):
-        pid, p = item
-        return (_int(p.get("bedrooms")) or 0, _int(p.get("square_feet")) or 0, p["title"])
+    def order(item):
+        p = item[1]
+        return (p.get("bedrooms") or 0, p.get("square_feet") or 0, p["title"])
 
-    local_now = now.astimezone(LOCAL_TZ)
     lines = [
-        f"# {PROPERTY_NAME}: available apartments",
-        "",
-        f"Updated {local_now:%a %b %-d, %-I:%M %p %Z} · "
-        f"{len(units)} apartments in {len(plans)} layouts · [floor plans page]({PAGE_URL})",
-        "",
         f"🆕 = listed in the last {NEW_BADGE_DAYS} days. "
         "≤ = was already listed when tracking began on that date.",
         "",
         "| Layout | Beds / baths | Sq ft | Rent | Available |",
         "|---|---|---|---|---|",
     ]
-    for pid, p in sorted(plans.items(), key=sort_key):
-        lines.append(
-            f"| [{p['title']}](#{(p.get('slug') or p['title']).lower()}) | "
-            f"{p.get('bedrooms')} bd / {p.get('bathrooms')} ba | "
-            f"{(_int(p.get('square_feet')) or 0):,} | {rent_range(p)} | {p.get('available_units')} |"
-        )
-    for pid, p in sorted(plans.items(), key=sort_key):
+    for pid, p in sorted(plans.items(), key=order):
+        sqft = f"{p['square_feet']:,}" if p.get("square_feet") else ""
+        beds_baths = plan_summary(p).split(" · ")[0]
+        lines.append(f"| [{p['title']}](#{anchor(p['title'])}) | {beds_baths} | {sqft} | "
+                     f"{rent_range(p)} | {len(by_plan.get(pid, []))} |")
+    for pid, p in sorted(plans.items(), key=order):
+        units = sorted(by_plan.get(pid, []), key=lambda u: (u.get("rent") or 0, u["apartment"]))
         lines += [
             "",
             f"## {p['title']}",
             "",
-            f"{plan_summary(p)} · {rent_range(p)} · "
-            f"{count_txt(p.get('available_units') or 0)} · [layout page]({plan_url(p)})",
+            " · ".join(x for x in (plan_summary(p), rent_range(p), count_txt(len(units)),
+                                    f"[layout page]({plan_url(p)})") if x),
             "",
-            "| Apartment | Building | Rent | Move-in | Listed since |",
-            "|---|---|---|---|---|",
+            "| Apartment | Building | Rent | Move-in | Special | Listed since |",
+            "|---|---|---|---|---|---|",
         ]
-        for u in sorted(by_plan.get(pid, []), key=lambda u: (u.get("rent") or 0, u["apartment"])):
-            since = datetime.fromisoformat(u.get("listed_since") or u.get("first_seen"))
-            badge = " 🆕" if not u.get("baseline") and (now - since).days < NEW_BADGE_DAYS else ""
-            since_txt = ("≤ " if u.get("baseline") else "") + f"{since.astimezone(LOCAL_TZ):%b %-d}"
+        for u in units:
+            since = u.get("listed_since") or u.get("first_seen") or now.isoformat()
+            age = now - datetime.fromisoformat(since)
+            badge = " 🆕" if not u.get("baseline") and age < timedelta(days=NEW_BADGE_DAYS) else ""
+            since_txt = ("≤ " if u.get("baseline") else "") + fmt_local(since, "%b %-d")
             apt = f"[#{u['apartment']}]({u['url']})" if u.get("url") else f"#{u['apartment']}"
             rent = f"${u['rent']:,}" if u.get("rent") else ""
             lines.append(
-                f"| {apt}{badge} | {u.get('building') or ''} | {rent} | "
-                f"{u.get('available') or ''} | {since_txt} |"
+                f"| {apt}{badge} | {u.get('building') or ''} | {rent} | {u.get('available') or ''} | "
+                f"{(u.get('special') or '').replace('|', '/')} | {since_txt} |"
             )
-    REPORT_FILE.write_text("\n".join(lines) + "\n")
+    return "\n".join(lines) + "\n"
 
 
-# ---------------------------------------------------------------- main
+def write_report(state: dict, snap: Snapshot, now: datetime) -> None:
+    body = render_report(snap, state["units"], now)
+    digest = hashlib.sha256(body.encode()).hexdigest()[:16]
+    if state.get("report_hash") == digest and REPORT_FILE.exists():
+        return  # nothing changed: don't touch the file, so nothing gets committed
+    state["report_hash"] = digest
+    state["report_updated"] = now.isoformat(timespec="seconds")
+    n_units, n_plans = len(snap.units), len({u["floorplan_id"] for u in snap.units.values()} | set(snap.plans))
+    header = (
+        f"# {PROPERTY_NAME}: available apartments\n\n"
+        f"Last change {fmt_local(state['report_updated'], '%a %b %-d, %-I:%M %p %Z')} · "
+        f"{n_units} apartments in {n_plans} layouts · [floor plans page]({PAGE_URL})\n\n"
+        "Checked about every 5 minutes; this page only changes when the listings do.\n\n"
+    )
+    REPORT_FILE.write_text(header + body)
 
-def main() -> int:
-    now_dt = datetime.now(timezone.utc)
+
+# ------------------------------------------------------------------ alerts
+
+def build_alerts(snap: Snapshot, fresh: list[str], relisted: set[str],
+                 new_plans: list[str], back_plans: list[str], now: str) -> list[dict]:
+    by_plan: dict[str, list[str]] = {}
+    for key in fresh:
+        by_plan.setdefault(snap.units[key]["floorplan_id"], []).append(key)
+    alerts = []
+    for pid in sorted(set(by_plan) | set(new_plans) | set(back_plans), key=lambda x: (len(x), x)):
+        keys = sorted(by_plan.get(pid, []), key=lambda k: (snap.units[k].get("rent") or 0, k))
+        p = snap.plans.get(pid) or {"title": snap.units[keys[0]]["floorplan"], "slug": None}
+        if ALERT_LAYOUTS and p["title"].upper() not in ALERT_LAYOUTS:
+            print(f"  skipped (not in ALERT_LAYOUTS): {p['title']}")
+            continue
+        units = [snap.units[k] for k in keys]
+        total = sum(1 for u in snap.units.values() if u["floorplan_id"] == pid)
+        if pid in new_plans:
+            title = f"New layout at {PROPERTY_NAME}: {p['title']}"
+        elif pid in back_plans:
+            title = f"Layout back at {PROPERTY_NAME}: {p['title']}"
+        elif len(units) == 1:
+            title = f"New apartment in {p['title']}: #{units[0]['apartment']}"
+        else:
+            title = f"{len(units)} new apartments in {p['title']}"
+        body = [unit_line(u, k in relisted) for k, u in zip(keys, units)][:MAX_UNITS_IN_ALERT]
+        if len(units) > MAX_UNITS_IN_ALERT:
+            body.append(f"+{len(units) - MAX_UNITS_IN_ALERT} more")
+        specials = sorted({u["special"] for u in units if u.get("special")})
+        if specials:
+            body.append("Special: " + "; ".join(specials))
+        body.append(f"{p['title']} ({plan_summary(p)}) now has {count_txt(total)} available")
+        one = units[0] if len(units) == 1 and units[0].get("url") else None
+        buttons = [
+            ("Open apartment" if one else "Open layout", one["url"] if one else plan_url(p)),
+            ("Apply", snap.lease_url),
+            ("All availability", report_url()),
+        ]
+        alerts.append({
+            "title": title,
+            "message": "\n".join(body),
+            "click": one["url"] if one else plan_url(p),
+            "buttons": [b for b in buttons if b[1]],
+            "priority": ALERT_PRIORITY,
+            "queued": now,
+        })
+    return alerts
+
+
+def deliver(state: dict, now_dt: datetime) -> bool:
+    """Send queued alerts in order. Returns False if an alert has been stuck for 30+ minutes."""
+    pending = state.get("pending_alerts") or []
+    while pending:
+        a = pending[0]
+        try:
+            notify.send(a["title"], a["message"], a.get("click"), a.get("priority", ALERT_PRIORITY),
+                        [tuple(b) for b in a.get("buttons", [])], a.get("tags"))
+        except notify.NotifyError as exc:
+            print(f"::error::Could not deliver {len(pending)} alert(s), will retry next check: {exc}")
+            break
+        pending.pop(0)
+        save_state(state)  # so a crash right after can't re-send what was already sent
+    if pending:
+        state["pending_alerts"] = pending[-MAX_PENDING:]
+    else:
+        state.pop("pending_alerts", None)
+    save_state(state)
+    oldest = min((datetime.fromisoformat(a["queued"]) for a in pending), default=now_dt)
+    return now_dt - oldest < timedelta(minutes=30)
+
+
+def queue(state: dict, alerts: list[dict]) -> None:
+    if alerts:
+        state["pending_alerts"] = (state.get("pending_alerts") or []) + alerts
+        save_state(state)
+
+
+# ------------------------------------------------------------------ main
+
+def check(state: dict, snap: Snapshot, now_dt: datetime) -> list[dict]:
+    """Update state from a good snapshot. Returns alerts to send."""
     now = now_dt.isoformat(timespec="seconds")
-    state = load_state()
+    alerts: list[dict] = []
+
+    if state.get("failure_alerted"):
+        alerts.append({"title": f"{PROPERTY_NAME} watcher is working again",
+                       "message": "Checks are succeeding again. Nothing was missed: anything listed "
+                                  "while it was down is reported now.",
+                       "click": PAGE_URL, "priority": 3, "tags": ["white_check_mark"], "queued": now})
+    for k in ("failing_since", "failure_alerted", "consecutive_failures"):
+        state.pop(k, None)
+
+    first_run = not state.get("units") or not state.get("plans")
     known_plans: dict = state.setdefault("plans", {})
-    first_plans_run = not known_plans
-    first_units_run = "units" not in state
     known_units: dict = state.setdefault("units", {})
 
+    listed_keys = {k for k, u in known_units.items() if u.get("listed", True)}
+    listed_before = len(listed_keys)
+    glitch = listed_before >= GLITCH_MIN_LISTED and len(snap.units) < listed_before * GLITCH_DROP_RATIO
+    if glitch:
+        state["glitch_streak"] = state.get("glitch_streak", 0) + 1
+        print(f"::warning::Only {len(snap.units)} of {listed_before} apartments listed; "
+              f"treating as a site glitch ({state['glitch_streak']} check(s) in a row)")
+    else:
+        state.pop("glitch_streak", None)
+    count_misses = not glitch or state.get("glitch_streak", 0) >= GLITCH_ACCEPT_AFTER
+
+    new_plans, back_plans = merge(known_plans, snap.plans, now, count_misses)
+    new_units, back_units = merge(known_units, snap.units, now, count_misses)
+
+    # Renumbering: nearly everything is "new" AND the old apartment numbers all vanished at once.
+    # (A real big release keeps the old numbers listed, so it still alerts normally.)
+    renumbered = (listed_before >= RESYNC_MIN_KNOWN
+                  and len(new_units) >= RESYNC_NEW_RATIO * len(snap.units)
+                  and len(listed_keys & snap.units.keys()) < (1 - RESYNC_NEW_RATIO) * listed_before)
+    # Mass return: a big share of the listings reappears at once, e.g. after a long data glitch.
+    mass_return = len(back_units) >= RESYNC_MIN_KNOWN and len(back_units) >= 0.5 * len(snap.units)
+    if first_run or renumbered or mass_return:
+        for key in new_units + back_units:
+            known_units[key]["baseline"] = True
+        for key in new_plans + back_plans:
+            known_plans[key]["baseline"] = True
+        reason = "Baseline saved" if first_run else "Re-synced"
+        print(f"{reason}: {len(snap.plans)} layouts, {len(snap.units)} apartments. "
+              "No per-apartment alerts this run.")
+        if not first_run:
+            what = (f"{len(new_units)} of {len(snap.units)} apartments came back with new numbers"
+                    if renumbered else
+                    f"{len(back_units)} apartments reappeared at once, likely the site recovering from a glitch")
+            alerts.append({"title": f"{PROPERTY_NAME}: site data changed",
+                           "message": f"{what}, so the watcher re-synced instead of sending an alert for each. "
+                                      "Check the availability page for anything you want.",
+                           "click": report_url() or PAGE_URL, "priority": 3, "tags": ["warning"],
+                           "queued": now})
+        return alerts
+
+    fresh = new_units + back_units
+    alerts += build_alerts(snap, fresh, set(back_units), new_plans, back_plans, now)
+    if not fresh and not new_plans and not back_plans:
+        print(f"No new layouts or apartments. {len(snap.units)} apartments in {len(snap.plans)} layouts.")
+    return alerts
+
+
+def main(now_dt: datetime | None = None) -> int:
+    now_dt = now_dt or datetime.now(timezone.utc)
+    now = now_dt.isoformat(timespec="seconds")
+    state = load_state()
+
     try:
-        plans, units = fetch()
-    except Exception as exc:  # don't touch layout or apartment state on a bad fetch
-        print(f"Check failed: {exc}", file=sys.stderr)
-        fails = state.get("consecutive_failures", 0) + 1
-        state["consecutive_failures"] = fails
-        if first_units_run:
-            del state["units"]
-        save_state(state)
-        # Alert once after ~6 failed checks so a broken watcher doesn't go unnoticed.
-        if fails == 6:
-            notify.send(
-                f"{PROPERTY_NAME} watcher can't read the site",
-                f"The last {fails} checks failed. Latest error: {exc}",
-                click_url=PAGE_URL,
-                priority="default",
-            )
-        # Exit cleanly so GitHub doesn't email a failure every hour during a short outage;
-        # the ntfy alert above covers a lasting problem.
-        print(f"::warning::Check failed ({fails} in a row): {exc}")
-        return 0
+        snap = parse(fetch_html())
+    except Exception as exc:  # never touch listings on a bad fetch
+        state.setdefault("failing_since", now)
+        failing_for = now_dt - datetime.fromisoformat(state["failing_since"])
+        print(f"::warning::Check failed (failing for {int(failing_for.total_seconds() // 60)} min): "
+              f"{type(exc).__name__}: {exc}")
+        if failing_for >= FAIL_ALERT_AFTER and not state.get("failure_alerted"):
+            state["failure_alerted"] = True
+            queue(state, [{"title": f"{PROPERTY_NAME} watcher can't read the site",
+                           "message": f"Checks have failed for {int(failing_for.total_seconds() // 3600)}+ hours. "
+                                      f"Latest error: {type(exc).__name__}: {str(exc)[:300]}\n"
+                                      "You'll get a note when it recovers.",
+                           "click": PAGE_URL, "priority": 3, "tags": ["warning"], "queued": now}])
+        # Exit 0 so GitHub doesn't email about every short outage; the alert above covers long ones.
+        # Exit 1 only if alerts are stuck undelivered.
+        return 0 if deliver(state, now_dt) else 1
 
-    new_plans, back_plans = merge(known_plans, plans, now)
-    new_units, back_units = merge(known_units, units, now)
-    if first_units_run:  # apartments already listed when tracking began are not "new"
-        for u in known_units.values():
-            u["baseline"] = True
-    state["consecutive_failures"] = 0
+    alerts = check(state, snap, now_dt)
+    write_report(state, snap, now_dt)
     save_state(state)
-    write_report(plans, units, known_units, now_dt)
-
-    if first_plans_run or first_units_run:
-        print(f"Baseline saved: {len(plans)} layouts, {len(units)} apartments. No alerts on the first run.")
-        return 0
-
-    # Group fresh apartments by layout so a layout gets one alert, not one per apartment.
-    fresh_by_plan: dict[str, list[dict]] = {}
-    for key in new_units + back_units:
-        u = units[key]
-        fresh_by_plan.setdefault(u["floorplan_id"], []).append(u)
-
-    sent = 0
-    for pid, p in plans.items():
-        fresh = sorted(fresh_by_plan.get(pid, []), key=lambda u: (u.get("rent") or 0))
-        layout_event = "New layout" if pid in new_plans else "Layout back" if pid in back_plans else None
-        if not layout_event and not fresh:
-            continue
-        total = p.get("available_units") or 0
-        if layout_event:
-            title = f"{layout_event} at {PROPERTY_NAME}: {p['title']}"
-        elif len(fresh) == 1:
-            title = f"New apartment in {p['title']}: #{fresh[0]['apartment']}"
-        else:
-            title = f"{len(fresh)} new apartments in {p['title']}"
-        body = [unit_line(u) for u in fresh[:MAX_UNITS_IN_ALERT]]
-        if len(fresh) > MAX_UNITS_IN_ALERT:
-            body.append(f"+{len(fresh) - MAX_UNITS_IN_ALERT} more")
-        body.append(f"{p['title']} ({plan_summary(p)}) now has {count_txt(total)} available")
-        click = fresh[0]["url"] if len(fresh) == 1 and fresh[0].get("url") else plan_url(p)
-        print(f"ALERT: {title} | " + " / ".join(body))
-        notify.send(title, "\n".join(body), click)
-        sent += 1
-
-    if not sent:
-        print(f"No new layouts or apartments. {len(units)} apartments in {len(plans)} layouts.")
-    return 0
+    queue(state, alerts)
+    return 0 if deliver(state, now_dt) else 1
 
 
 if __name__ == "__main__":

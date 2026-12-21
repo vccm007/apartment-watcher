@@ -1,0 +1,848 @@
+{
+ "config": {
+  "settings": {
+   "lease_url": "https://revealonthelake.securecafe.com/onlineleasing/mansions-on-the-lake/guestlogin.aspx"
+  }
+ },
+ "floorplans": [
+  {
+   "id": 1,
+   "slug": "a1",
+   "title": "A1",
+   "bedrooms": "1",
+   "bathrooms": "1",
+   "square_feet": "681",
+   "rent_min": "1247",
+   "rent_max": "1302",
+   "availability_count": 3
+  },
+  {
+   "id": 5,
+   "slug": "a5t",
+   "title": "A5T",
+   "bedrooms": "1",
+   "bathrooms": "1",
+   "square_feet": "747",
+   "rent_min": "1365",
+   "rent_max": "1371",
+   "availability_count": 2
+  },
+  {
+   "id": 2,
+   "slug": "a2",
+   "title": "A2",
+   "bedrooms": "1",
+   "bathrooms": "1",
+   "square_feet": "768",
+   "rent_min": "1297",
+   "rent_max": "1482",
+   "availability_count": 18
+  },
+  {
+   "id": 3,
+   "slug": "a3",
+   "title": "A3",
+   "bedrooms": "1",
+   "bathrooms": "1",
+   "square_feet": "786",
+   "rent_min": "1392",
+   "rent_max": "1522",
+   "availability_count": 5
+  },
+  {
+   "id": 7,
+   "slug": "a7t",
+   "title": "A7T",
+   "bedrooms": "1",
+   "bathrooms": "1",
+   "square_feet": "792",
+   "rent_min": "1431",
+   "rent_max": "1566",
+   "availability_count": 4
+  },
+  {
+   "id": 11,
+   "slug": "b1",
+   "title": "B1",
+   "bedrooms": "2",
+   "bathrooms": "2",
+   "square_feet": "1015",
+   "rent_min": "1674",
+   "rent_max": "1902",
+   "availability_count": 4
+  },
+  {
+   "id": 9,
+   "slug": "b2t",
+   "title": "B2T",
+   "bedrooms": "2",
+   "bathrooms": "1",
+   "square_feet": "1042",
+   "rent_min": "1840",
+   "rent_max": "1840",
+   "availability_count": 1
+  },
+  {
+   "id": 12,
+   "slug": "b5",
+   "title": "B5",
+   "bedrooms": "2",
+   "bathrooms": "2",
+   "square_feet": "1247",
+   "rent_min": "1984",
+   "rent_max": "2203",
+   "availability_count": 2
+  },
+  {
+   "id": 16,
+   "slug": "c2t",
+   "title": "C2T",
+   "bedrooms": "3",
+   "bathrooms": "2",
+   "square_feet": "1517",
+   "rent_min": "2479",
+   "rent_max": "2544",
+   "availability_count": 2
+  }
+ ],
+ "units": [
+  {
+   "id": 202770,
+   "apartment_number": "1201",
+   "floorplan_id": 3,
+   "floorplan_title": "A3",
+   "building": "1",
+   "rent_min": "1437",
+   "rent_max": "1437",
+   "available_date": "1779339600",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-63fec1360522e29e09cc6c32b1156c38/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202799,
+   "apartment_number": "27003",
+   "floorplan_id": 5,
+   "floorplan_title": "A5T",
+   "building": "27",
+   "rent_min": "1371",
+   "rent_max": "1371",
+   "available_date": "1779771600",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-30727669ad88477b1e82bb8a2f51b188/",
+   "specials": [
+    {
+     "name": "1 month free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202790,
+   "apartment_number": "8105",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "8",
+   "rent_min": "1297",
+   "rent_max": "1297",
+   "available_date": "1779944400",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-0ea93a2c8abe79949141780aacef5223/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202803,
+   "apartment_number": "32401",
+   "floorplan_id": 3,
+   "floorplan_title": "A3",
+   "building": "32",
+   "rent_min": "1392",
+   "rent_max": "1392",
+   "available_date": "1784178000",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-2153633899a9bd8883f786adeb12bccd/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202783,
+   "apartment_number": "6101",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "6",
+   "rent_min": "1332",
+   "rent_max": "1332",
+   "available_date": "1787547600",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-08872532dbca6724ba40d2b26837f33f/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202795,
+   "apartment_number": "11005",
+   "floorplan_id": 7,
+   "floorplan_title": "A7T",
+   "building": "11",
+   "rent_min": "1431",
+   "rent_max": "1431",
+   "available_date": "1790053200",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-c1c186688cc09388b5a04aece5201d09/",
+   "specials": [
+    {
+     "name": "1 month free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202794,
+   "apartment_number": "10303",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "10",
+   "rent_min": "1372",
+   "rent_max": "1372",
+   "available_date": "1790917200",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-b2f2ecbc2c3260ead5e8a1be13bcc180/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202797,
+   "apartment_number": "13002",
+   "floorplan_id": 7,
+   "floorplan_title": "A7T",
+   "building": "13",
+   "rent_min": "1431",
+   "rent_max": "1431",
+   "available_date": "1790917200",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-a9b19565dd31a6fb66c27641ea225483/",
+   "specials": [
+    {
+     "name": "1 month free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202775,
+   "apartment_number": "3002",
+   "floorplan_id": 7,
+   "floorplan_title": "A7T",
+   "building": "3",
+   "rent_min": "1446",
+   "rent_max": "1446",
+   "available_date": "1792126800",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-b9c93afeb93e876f45623d38fbe311e0/",
+   "specials": [
+    {
+     "name": "1 month free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202809,
+   "apartment_number": "34301",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "34",
+   "rent_min": "1392",
+   "rent_max": "1392",
+   "available_date": "1792990800",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-c2bf43fb5dd77a40dc9a7e5e93403ad1/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202811,
+   "apartment_number": "36004",
+   "floorplan_id": 5,
+   "floorplan_title": "A5T",
+   "building": "36",
+   "rent_min": "1365",
+   "rent_max": "1365",
+   "available_date": "1793077200",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-b6e87c77509d54bdd596d5695da2d59e/",
+   "specials": [
+    {
+     "name": "1 month free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202772,
+   "apartment_number": "1303",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "1",
+   "rent_min": "1319",
+   "rent_max": "1319",
+   "available_date": "1793599200",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-80aebd68321ffdff3403159d81b6aaca/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202781,
+   "apartment_number": "5304",
+   "floorplan_id": 12,
+   "floorplan_title": "B5",
+   "building": "5",
+   "rent_min": "1984",
+   "rent_max": "1984",
+   "available_date": "1793858400",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-61bae66906e904c7ea6a8c05d3506364/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202779,
+   "apartment_number": "5103",
+   "floorplan_id": 12,
+   "floorplan_title": "B5",
+   "building": "5",
+   "rent_min": "2203",
+   "rent_max": "2203",
+   "available_date": "1794117600",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-d2489deef842ca8c56ec921e6e34b235/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202793,
+   "apartment_number": "10207",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "10",
+   "rent_min": "1419",
+   "rent_max": "1419",
+   "available_date": "1794895200",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-4e22bc3e6fc87b8bd4a983e24fcf887f/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202808,
+   "apartment_number": "34201",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "34",
+   "rent_min": "1474",
+   "rent_max": "1474",
+   "available_date": "1795068000",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-37550050996420802d0ebcb9dd99abda/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202805,
+   "apartment_number": "33408",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "33",
+   "rent_min": "1357",
+   "rent_max": "1357",
+   "available_date": "1795586400",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-0d6dd9155bc6c725edf1b51888d897fa/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202789,
+   "apartment_number": "8101",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "8",
+   "rent_min": "1437",
+   "rent_max": "1437",
+   "available_date": "1795672800",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-0da214acddf626dd7c29cede82aee8aa/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202787,
+   "apartment_number": "6402",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "6",
+   "rent_min": "1472",
+   "rent_max": "1472",
+   "available_date": "1796104800",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-d7e714e25b7659438a1ff508e2bb28c3/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202771,
+   "apartment_number": "1302",
+   "floorplan_id": 3,
+   "floorplan_title": "A3",
+   "building": "1",
+   "rent_min": "1492",
+   "rent_max": "1492",
+   "available_date": "1796277600",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-451f9fc8ffb2e6ca3708166554e92960/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202801,
+   "apartment_number": "32208",
+   "floorplan_id": 3,
+   "floorplan_title": "A3",
+   "building": "32",
+   "rent_min": "1522",
+   "rent_max": "1522",
+   "available_date": "1796277600",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-5e4b7150ecee5994a905ee136121c583/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202785,
+   "apartment_number": "6304",
+   "floorplan_id": 1,
+   "floorplan_title": "A1",
+   "building": "6",
+   "rent_min": "1302",
+   "rent_max": "1302",
+   "available_date": "1796364000",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-bef23209087710353e91e2d837f2c19e/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202806,
+   "apartment_number": "34101",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "34",
+   "rent_min": "1482",
+   "rent_max": "1482",
+   "available_date": "1796364000",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-f842bba6cc4b750c41c77918e8e6ea91/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202780,
+   "apartment_number": "5301",
+   "floorplan_id": 11,
+   "floorplan_title": "B1",
+   "building": "5",
+   "rent_min": "1902",
+   "rent_max": "1902",
+   "available_date": "1796623200",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-182bb6aff9599b9118eadccd4a568906/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202804,
+   "apartment_number": "33103",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "33",
+   "rent_min": "1477",
+   "rent_max": "1477",
+   "available_date": "1796709600",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-7819e3537f8815f1e303aaa15d0a880a/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202791,
+   "apartment_number": "10202",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "10",
+   "rent_min": "1337",
+   "rent_max": "1337",
+   "available_date": "1796882400",
+   "available_display": "Available Now",
+   "permalink": "/floorplans/unit-19e26a06f6369a24bb657569e5edcd11/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202798,
+   "apartment_number": "22006",
+   "floorplan_id": 9,
+   "floorplan_title": "B2T",
+   "building": "22",
+   "rent_min": "1840",
+   "rent_max": "1840",
+   "available_date": "1797832800",
+   "available_display": "Available Dec 21",
+   "permalink": "/floorplans/unit-64e6912c5d74e3265c33252e8997464a/",
+   "specials": [
+    {
+     "name": "1 month free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202778,
+   "apartment_number": "5102",
+   "floorplan_id": 11,
+   "floorplan_title": "B1",
+   "building": "5",
+   "rent_min": "1754",
+   "rent_max": "1754",
+   "available_date": "1798092000",
+   "available_display": "Available Dec 24",
+   "permalink": "/floorplans/unit-617a68cb64acd5cf109a2c48abe605d4/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202782,
+   "apartment_number": "5312",
+   "floorplan_id": 11,
+   "floorplan_title": "B1",
+   "building": "5",
+   "rent_min": "1674",
+   "rent_max": "1674",
+   "available_date": "1798178400",
+   "available_display": "Available Dec 25",
+   "permalink": "/floorplans/unit-dd698b3343a69236532254a6026f6c2a/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202776,
+   "apartment_number": "3005",
+   "floorplan_id": 7,
+   "floorplan_title": "A7T",
+   "building": "3",
+   "rent_min": "1566",
+   "rent_max": "1566",
+   "available_date": "1798610400",
+   "available_display": "Available Dec 30",
+   "permalink": "/floorplans/unit-a12cee151746874fe684e5f43912ad67/",
+   "specials": [
+    {
+     "name": "1 month free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202788,
+   "apartment_number": "7005",
+   "floorplan_id": 16,
+   "floorplan_title": "C2T",
+   "building": "7",
+   "rent_min": "2479",
+   "rent_max": "2479",
+   "available_date": "1799733600",
+   "available_display": "Available Jan 12",
+   "permalink": "/floorplans/unit-cb7f57960fa5d2b4f9eb2c0bb89081b7/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202792,
+   "apartment_number": "10205",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "10",
+   "rent_min": "1377",
+   "rent_max": "1377",
+   "available_date": "1799906400",
+   "available_display": "Available Jan 14",
+   "permalink": "/floorplans/unit-59fa679c472e3818d0fd16b8d0e12ac1/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202773,
+   "apartment_number": "1306",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "1",
+   "rent_min": "1362",
+   "rent_max": "1362",
+   "available_date": "1800252000",
+   "available_display": "Available Jan 18",
+   "permalink": "/floorplans/unit-7efc1aae97400ce67158fe5bddffee06/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202810,
+   "apartment_number": "34402",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "34",
+   "rent_min": "1422",
+   "rent_max": "1422",
+   "available_date": "1800424800",
+   "available_display": "Available Jan 20",
+   "permalink": "/floorplans/unit-df29df5969e95cef317c55e519742bf9/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202800,
+   "apartment_number": "32205",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "32",
+   "rent_min": "1357",
+   "rent_max": "1357",
+   "available_date": "1800770400",
+   "available_display": "Available Jan 24",
+   "permalink": "/floorplans/unit-65e6206178ab691530bad735303ba840/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202777,
+   "apartment_number": "5101",
+   "floorplan_id": 11,
+   "floorplan_title": "B1",
+   "building": "5",
+   "rent_min": "1862",
+   "rent_max": "1862",
+   "available_date": "1802671200",
+   "available_display": "Available Feb 15",
+   "permalink": "/floorplans/unit-2210c5bdb484f130eadb0caf40eed56e/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202807,
+   "apartment_number": "34104",
+   "floorplan_id": 1,
+   "floorplan_title": "A1",
+   "building": "34",
+   "rent_min": "1247",
+   "rent_max": "1247",
+   "available_date": "1803535200",
+   "available_display": "Available Feb 25",
+   "permalink": "/floorplans/unit-cf96d44321256c5049cddebe1a684ea4/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202802,
+   "apartment_number": "32307",
+   "floorplan_id": 3,
+   "floorplan_title": "A3",
+   "building": "32",
+   "rent_min": "1522",
+   "rent_max": "1522",
+   "available_date": "1804140000",
+   "available_display": "Available Mar 04",
+   "permalink": "/floorplans/unit-9e1f494a6128eafb19a48e5bb1244529/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202796,
+   "apartment_number": "12005",
+   "floorplan_id": 16,
+   "floorplan_title": "C2T",
+   "building": "12",
+   "rent_min": "2544",
+   "rent_max": "2544",
+   "available_date": "1804226400",
+   "available_display": "Available Mar 05",
+   "permalink": "/floorplans/unit-54c4416bfb286343872ac0e9c4c36900/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202786,
+   "apartment_number": "6306",
+   "floorplan_id": 1,
+   "floorplan_title": "A1",
+   "building": "6",
+   "rent_min": "1302",
+   "rent_max": "1302",
+   "available_date": "1804658400",
+   "available_display": "Available Mar 10",
+   "permalink": "/floorplans/unit-3d8ba45b0a03dcc641e75a335adad713/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  },
+  {
+   "id": 202784,
+   "apartment_number": "6107",
+   "floorplan_id": 2,
+   "floorplan_title": "A2",
+   "building": "6",
+   "rent_min": "1477",
+   "rent_max": "1477",
+   "available_date": "1804658400",
+   "available_display": "Available Mar 10",
+   "permalink": "/floorplans/unit-4b132d3744404a9604b58655ab1c6089/",
+   "specials": [
+    {
+     "name": "6 weeks free on 12 to 15 month leases. Terms & Restrictions apply/subject to end without notice.",
+     "description": false
+    }
+   ]
+  }
+ ]
+}
