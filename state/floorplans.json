@@ -1,0 +1,113 @@
+{
+  "consecutive_failures": 0,
+  "plans": {
+    "1": {
+      "available_units": 3,
+      "bathrooms": "1",
+      "bedrooms": "1",
+      "first_seen": "2026-12-21T07:09:27+00:00",
+      "listed": true,
+      "rent_max": "1302",
+      "rent_min": "1247",
+      "slug": "a1",
+      "square_feet": "681",
+      "title": "A1"
+    },
+    "11": {
+      "available_units": 4,
+      "bathrooms": "2",
+      "bedrooms": "2",
+      "first_seen": "2026-12-21T07:09:27+00:00",
+      "listed": true,
+      "rent_max": "1902",
+      "rent_min": "1674",
+      "slug": "b1",
+      "square_feet": "1015",
+      "title": "B1"
+    },
+    "12": {
+      "available_units": 2,
+      "bathrooms": "2",
+      "bedrooms": "2",
+      "first_seen": "2026-12-21T07:09:27+00:00",
+      "listed": true,
+      "rent_max": "2203",
+      "rent_min": "1984",
+      "slug": "b5",
+      "square_feet": "1247",
+      "title": "B5"
+    },
+    "16": {
+      "available_units": 2,
+      "bathrooms": "2",
+      "bedrooms": "3",
+      "first_seen": "2026-12-21T07:09:27+00:00",
+      "listed": true,
+      "rent_max": "2544",
+      "rent_min": "2479",
+      "slug": "c2t",
+      "square_feet": "1517",
+      "title": "C2T"
+    },
+    "2": {
+      "available_units": 18,
+      "bathrooms": "1",
+      "bedrooms": "1",
+      "first_seen": "2026-12-21T07:09:27+00:00",
+      "listed": true,
+      "rent_max": "1482",
+      "rent_min": "1297",
+      "slug": "a2",
+      "square_feet": "768",
+      "title": "A2"
+    },
+    "3": {
+      "available_units": 5,
+      "bathrooms": "1",
+      "bedrooms": "1",
+      "first_seen": "2026-12-21T07:09:27+00:00",
+      "listed": true,
+      "rent_max": "1522",
+      "rent_min": "1392",
+      "slug": "a3",
+      "square_feet": "786",
+      "title": "A3"
+    },
+    "5": {
+      "available_units": 2,
+      "bathrooms": "1",
+      "bedrooms": "1",
+      "first_seen": "2026-12-21T07:09:27+00:00",
+      "listed": true,
+      "rent_max": "1371",
+      "rent_min": "1365",
+      "slug": "a5t",
+      "square_feet": "747",
+      "title": "A5T"
+    },
+    "7": {
+      "available_units": 4,
+      "bathrooms": "1",
+      "bedrooms": "1",
+      "first_seen": "2026-12-21T07:09:27+00:00",
+      "listed": true,
+      "rent_max": "1566",
+      "rent_min": "1431",
+      "slug": "a7t",
+      "square_feet": "792",
+      "title": "A7T"
+    },
+    "9": {
+      "available_units": 1,
+      "bathrooms": "1",
+      "bedrooms": "2",
+      "first_seen": "2026-12-21T07:09:27+00:00",
+      "listed": true,
+      "rent_max": "1840",
+      "rent_min": "1840",
+      "slug": "b2t",
+      "square_feet": "1042",
+      "title": "B2T"
+    }
+  }
+}
