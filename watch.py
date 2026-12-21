@@ -115,6 +115,29 @@ def fetch_html() -> str:
     raise last
 
 
+def describe_page(html: str) -> str:
+    """Short description of an unexpected page, for the log."""
+    title = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", html[:3000])
+    text = re.sub(r"\s+", " ", text).strip()[:160]
+    return f"{len(html):,} bytes, title {_clean(title.group(1))[:80]!r}, starts {text!r}" if title else \
+        f"{len(html):,} bytes, no title, starts {text!r}"
+
+
+def fetch_snapshot(attempts: int = 3) -> Snapshot:
+    """Fetch and parse; re-fetch if the page comes back without its data (seen from GitHub's servers)."""
+    for attempt in range(attempts):
+        html = fetch_html()
+        try:
+            return parse(html)
+        except DataError as exc:
+            print(f"  page attempt {attempt + 1}: {exc} ({describe_page(html)})")
+            if attempt == attempts - 1:
+                raise
+            time.sleep(20)
+    raise AssertionError("unreachable")
+
+
 def short_special(specials) -> str | None:
     """'6 weeks free on 12 to 15 month leases. Terms & ...' -> '6 weeks free on 12 to 15 month leases'"""
     names = []
@@ -506,7 +529,7 @@ def main(now_dt: datetime | None = None) -> int:
     state = load_state()
 
     try:
-        snap = parse(fetch_html())
+        snap = fetch_snapshot()
     except Exception as exc:  # never touch listings on a bad fetch
         state.setdefault("failing_since", now)
         failing_for = now_dt - datetime.fromisoformat(state["failing_since"])

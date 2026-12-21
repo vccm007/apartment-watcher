@@ -54,6 +54,7 @@ class WatchTest(unittest.TestCase):
             mock.patch.object(watch, "REPORT_FILE", tmp / "AVAILABILITY.md"),
             mock.patch.object(watch, "REPO", "owner/repo"),
             mock.patch.object(watch.notify, "send", side_effect=self._send),
+            mock.patch.object(watch.time, "sleep"),  # retries don't actually wait in tests
         ]
         for p in self.patches:
             p.start()
@@ -73,10 +74,12 @@ class WatchTest(unittest.TestCase):
                           "priority": priority, "buttons": buttons or []})
         return "id"
 
-    def run_with(self, data=None, html=None, error=None) -> int:
+    def run_with(self, data=None, html=None, error=None, pages=None) -> int:
         """One check, 5 minutes after the previous one. Returns the exit code."""
         self.now += timedelta(minutes=5)
-        if error is not None:
+        if pages is not None:  # successive fetches within this one check
+            fetch = mock.patch.object(watch, "fetch_html", side_effect=pages)
+        elif error is not None:
             fetch = mock.patch.object(watch, "fetch_html", side_effect=error)
         else:
             fetch = mock.patch.object(watch, "fetch_html", return_value=html or page(data or FIXTURE))
@@ -266,6 +269,22 @@ class WatchTest(unittest.TestCase):
         self.assertEqual(after["plans"], before["plans"])
         self.run_with()
         self.assertEqual(self.take(), [])
+
+    def test_page_without_data_is_refetched_in_the_same_check(self):
+        target = apts("B1")[0]
+        self.baseline(without([target]))
+        self.assertEqual(self.run_with(pages=["<html><title>Oops</title></html>", page(FIXTURE)]), 0)
+        [a] = self.take()
+        self.assertEqual(a["title"], f"New apartment in B1: #{target}")
+        self.assertNotIn("failing_since", self.state())
+
+    def test_page_without_data_three_times_counts_as_failed_check(self):
+        self.baseline()
+        before = self.state()["units"]
+        bad = "<html><title>Oops</title></html>"
+        self.assertEqual(self.run_with(pages=[bad, bad, bad]), 0)
+        self.assertIn("failing_since", self.state())
+        self.assertEqual(self.state()["units"], before)
 
     def test_network_errors_alert_once_after_two_hours_then_recover(self):
         self.baseline()
