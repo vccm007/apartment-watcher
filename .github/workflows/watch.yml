@@ -2,7 +2,7 @@ name: Watch floor plans
 
 on:
   schedule:
-    - cron: "*/5 * * * *"     # every 5 minutes, GitHub's fastest; runs can start a few minutes late
+    - cron: "2-59/5 * * * *"  # every 5 minutes (:02, :07, ...), GitHub's fastest; runs can start late
   workflow_dispatch:          # run by hand: Actions tab -> Watch floor plans -> Run workflow
     inputs:
       send_test_alert:
