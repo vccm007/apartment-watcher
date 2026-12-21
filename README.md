@@ -45,7 +45,11 @@ You may also rarely get: *watcher can't read the site* (checks failing for 2+ ho
 2. In this repo: **Settings → Secrets and variables → Actions → New repository secret**,
    name `NTFY_TOPIC`, value = the topic name.
 3. **Actions** tab → *Watch floor plans* → **Run workflow** to run it once now. The first run
-   records what's listed without alerting.
+   records what's listed without alerting. Tick **Also send a test alert to your phone** to
+   check that alerts arrive.
+
+It checks every 5 minutes, GitHub's fastest schedule. Public repositories get GitHub Actions
+minutes free.
 
 ## Settings
 

@@ -2,8 +2,13 @@ name: Watch floor plans
 
 on:
   schedule:
-    - cron: "11,41 * * * *"   # every 30 minutes (UTC); GitHub may start runs a few minutes late
+    - cron: "*/5 * * * *"     # every 5 minutes, GitHub's fastest; runs can start a few minutes late
   workflow_dispatch:          # run by hand: Actions tab -> Watch floor plans -> Run workflow
+    inputs:
+      send_test_alert:
+        description: "Also send a test alert to your phone"
+        type: boolean
+        default: false
 
 permissions:
   contents: write             # to save state and AVAILABILITY.md back to the repo
@@ -34,6 +39,13 @@ jobs:
           ALERT_LAYOUTS: ""        # e.g. "B1,B5,C2T" to only get alerts for those layouts
           ALERT_PRIORITY: "4"      # ntfy priority: 4 = high, 5 = urgent
         run: python watch.py
+
+      - name: Send test alert
+        if: ${{ inputs.send_test_alert }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          python -c "import notify; notify.send('Test alert: apartment watcher', 'Alerts from GitHub reach your phone. Checking every 5 minutes.', 'https://github.com/${{ github.repository }}/blob/main/AVAILABILITY.md', 4, [('All availability', 'https://github.com/${{ github.repository }}/blob/main/AVAILABILITY.md')])"
 
       - name: Save state
         if: always()
