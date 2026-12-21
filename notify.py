@@ -25,3 +25,4 @@ def send(title: str, message: str, click_url: str | None = None, priority: str =
         timeout=30,
     )
     resp.raise_for_status()
+    print(f"  sent to ntfy (id {resp.json().get('id')}): {title}")
