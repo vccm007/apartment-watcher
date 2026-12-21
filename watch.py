@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -45,12 +46,21 @@ def _int(v):
 
 
 def fetch() -> tuple[dict[str, dict], dict[str, dict]]:
-    resp = requests.get(
-        PAGE_URL,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; apartment-watcher/1.0)"},
-        timeout=60,
-    )
-    resp.raise_for_status()
+    # A few quick retries: the site sometimes doesn't answer a single connection attempt.
+    for attempt in range(4):
+        try:
+            resp = requests.get(
+                PAGE_URL,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; apartment-watcher/1.0)"},
+                timeout=(15, 60),
+            )
+            resp.raise_for_status()
+            break
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            if attempt == 3:
+                raise
+            print(f"  attempt {attempt + 1} failed ({type(exc).__name__}), retrying")
+            time.sleep(10 * (attempt + 1))
     m = DATA_RE.search(resp.text)
     if not m:
         raise RuntimeError("floor plan data block not found: the site layout may have changed")
