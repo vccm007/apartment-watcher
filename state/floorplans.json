@@ -1,124 +1,125 @@
 {
-  "consecutive_failures": 0,
   "plans": {
     "1": {
       "available_units": 3,
       "bathrooms": "1",
-      "bedrooms": "1",
+      "bedrooms": 1,
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
-      "rent_max": "1302",
-      "rent_min": "1247",
+      "rent_max": 1302,
+      "rent_min": 1247,
       "slug": "a1",
-      "square_feet": "681",
+      "square_feet": 681,
       "title": "A1"
     },
     "11": {
       "available_units": 4,
       "bathrooms": "2",
-      "bedrooms": "2",
+      "bedrooms": 2,
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
-      "rent_max": "1902",
-      "rent_min": "1674",
+      "rent_max": 1902,
+      "rent_min": 1674,
       "slug": "b1",
-      "square_feet": "1015",
+      "square_feet": 1015,
       "title": "B1"
     },
     "12": {
       "available_units": 2,
       "bathrooms": "2",
-      "bedrooms": "2",
+      "bedrooms": 2,
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
-      "rent_max": "2203",
-      "rent_min": "1984",
+      "rent_max": 2203,
+      "rent_min": 1984,
       "slug": "b5",
-      "square_feet": "1247",
+      "square_feet": 1247,
       "title": "B5"
     },
     "16": {
       "available_units": 2,
       "bathrooms": "2",
-      "bedrooms": "3",
+      "bedrooms": 3,
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
-      "rent_max": "2544",
-      "rent_min": "2479",
+      "rent_max": 2544,
+      "rent_min": 2479,
       "slug": "c2t",
-      "square_feet": "1517",
+      "square_feet": 1517,
       "title": "C2T"
     },
     "2": {
       "available_units": 18,
       "bathrooms": "1",
-      "bedrooms": "1",
+      "bedrooms": 1,
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
-      "rent_max": "1482",
-      "rent_min": "1297",
+      "rent_max": 1482,
+      "rent_min": 1297,
       "slug": "a2",
-      "square_feet": "768",
+      "square_feet": 768,
       "title": "A2"
     },
     "3": {
       "available_units": 5,
       "bathrooms": "1",
-      "bedrooms": "1",
+      "bedrooms": 1,
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
-      "rent_max": "1522",
-      "rent_min": "1392",
+      "rent_max": 1522,
+      "rent_min": 1392,
       "slug": "a3",
-      "square_feet": "786",
+      "square_feet": 786,
       "title": "A3"
     },
     "5": {
       "available_units": 2,
       "bathrooms": "1",
-      "bedrooms": "1",
+      "bedrooms": 1,
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
-      "rent_max": "1371",
-      "rent_min": "1365",
+      "rent_max": 1371,
+      "rent_min": 1365,
       "slug": "a5t",
-      "square_feet": "747",
+      "square_feet": 747,
       "title": "A5T"
     },
     "7": {
       "available_units": 4,
       "bathrooms": "1",
-      "bedrooms": "1",
+      "bedrooms": 1,
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
-      "rent_max": "1566",
-      "rent_min": "1431",
+      "rent_max": 1566,
+      "rent_min": 1431,
       "slug": "a7t",
-      "square_feet": "792",
+      "square_feet": 792,
       "title": "A7T"
     },
     "9": {
       "available_units": 1,
       "bathrooms": "1",
-      "bedrooms": "2",
+      "bedrooms": 2,
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
-      "rent_max": "1840",
-      "rent_min": "1840",
+      "rent_max": 1840,
+      "rent_min": 1840,
       "slug": "b2t",
-      "square_feet": "1042",
+      "square_feet": 1042,
       "title": "B2T"
     }
   },
+  "report_hash": "62ebf597928585ad",
+  "report_updated": "2026-12-21T07:36:19+00:00",
   "units": {
     "10202": {
       "apartment": "10202",
@@ -131,6 +132,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1337,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-19e26a06f6369a24bb657569e5edcd11/"
     },
     "10205": {
@@ -144,6 +146,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1377,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-59fa679c472e3818d0fd16b8d0e12ac1/"
     },
     "10207": {
@@ -157,6 +160,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1419,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-4e22bc3e6fc87b8bd4a983e24fcf887f/"
     },
     "10303": {
@@ -170,6 +174,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1372,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-b2f2ecbc2c3260ead5e8a1be13bcc180/"
     },
     "11005": {
@@ -183,6 +188,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1431,
+      "special": "1 month free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-c1c186688cc09388b5a04aece5201d09/"
     },
     "12005": {
@@ -196,6 +202,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 2544,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-54c4416bfb286343872ac0e9c4c36900/"
     },
     "1201": {
@@ -209,6 +216,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1437,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-63fec1360522e29e09cc6c32b1156c38/"
     },
     "13002": {
@@ -222,6 +230,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1431,
+      "special": "1 month free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-a9b19565dd31a6fb66c27641ea225483/"
     },
     "1302": {
@@ -235,6 +244,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1492,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-451f9fc8ffb2e6ca3708166554e92960/"
     },
     "1303": {
@@ -248,6 +258,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1319,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-80aebd68321ffdff3403159d81b6aaca/"
     },
     "1306": {
@@ -261,6 +272,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1362,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-7efc1aae97400ce67158fe5bddffee06/"
     },
     "22006": {
@@ -274,6 +286,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1840,
+      "special": "1 month free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-64e6912c5d74e3265c33252e8997464a/"
     },
     "27003": {
@@ -287,6 +300,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1371,
+      "special": "1 month free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-30727669ad88477b1e82bb8a2f51b188/"
     },
     "3002": {
@@ -300,6 +314,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1446,
+      "special": "1 month free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-b9c93afeb93e876f45623d38fbe311e0/"
     },
     "3005": {
@@ -313,6 +328,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1566,
+      "special": "1 month free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-a12cee151746874fe684e5f43912ad67/"
     },
     "32205": {
@@ -326,6 +342,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1357,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-65e6206178ab691530bad735303ba840/"
     },
     "32208": {
@@ -339,6 +356,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1522,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-5e4b7150ecee5994a905ee136121c583/"
     },
     "32307": {
@@ -352,6 +370,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1522,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-9e1f494a6128eafb19a48e5bb1244529/"
     },
     "32401": {
@@ -365,6 +384,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1392,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-2153633899a9bd8883f786adeb12bccd/"
     },
     "33103": {
@@ -378,6 +398,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1477,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-7819e3537f8815f1e303aaa15d0a880a/"
     },
     "33408": {
@@ -391,6 +412,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1357,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-0d6dd9155bc6c725edf1b51888d897fa/"
     },
     "34101": {
@@ -404,6 +426,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1482,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-f842bba6cc4b750c41c77918e8e6ea91/"
     },
     "34104": {
@@ -417,6 +440,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1247,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-cf96d44321256c5049cddebe1a684ea4/"
     },
     "34201": {
@@ -430,6 +454,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1474,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-37550050996420802d0ebcb9dd99abda/"
     },
     "34301": {
@@ -443,6 +468,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1392,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-c2bf43fb5dd77a40dc9a7e5e93403ad1/"
     },
     "34402": {
@@ -456,6 +482,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1422,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-df29df5969e95cef317c55e519742bf9/"
     },
     "36004": {
@@ -469,6 +496,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1365,
+      "special": "1 month free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-b6e87c77509d54bdd596d5695da2d59e/"
     },
     "5101": {
@@ -482,6 +510,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1862,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-2210c5bdb484f130eadb0caf40eed56e/"
     },
     "5102": {
@@ -495,6 +524,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1754,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-617a68cb64acd5cf109a2c48abe605d4/"
     },
     "5103": {
@@ -508,6 +538,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 2203,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-d2489deef842ca8c56ec921e6e34b235/"
     },
     "5301": {
@@ -521,6 +552,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1902,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-182bb6aff9599b9118eadccd4a568906/"
     },
     "5304": {
@@ -534,6 +566,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1984,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-61bae66906e904c7ea6a8c05d3506364/"
     },
     "5312": {
@@ -547,6 +580,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1674,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-dd698b3343a69236532254a6026f6c2a/"
     },
     "6101": {
@@ -560,6 +594,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1332,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-08872532dbca6724ba40d2b26837f33f/"
     },
     "6107": {
@@ -573,6 +608,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1477,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-4b132d3744404a9604b58655ab1c6089/"
     },
     "6304": {
@@ -586,6 +622,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1302,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-bef23209087710353e91e2d837f2c19e/"
     },
     "6306": {
@@ -599,6 +636,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1302,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-3d8ba45b0a03dcc641e75a335adad713/"
     },
     "6402": {
@@ -612,6 +650,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1472,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-d7e714e25b7659438a1ff508e2bb28c3/"
     },
     "7005": {
@@ -625,6 +664,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 2479,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-cb7f57960fa5d2b4f9eb2c0bb89081b7/"
     },
     "8101": {
@@ -638,6 +678,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1437,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-0da214acddf626dd7c29cede82aee8aa/"
     },
     "8105": {
@@ -651,6 +692,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
       "rent": 1297,
+      "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-0ea93a2c8abe79949141780aacef5223/"
     }
   }
