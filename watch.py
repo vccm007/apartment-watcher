@@ -53,6 +53,8 @@ ALERT_LAYOUTS = {s.strip().upper() for s in os.environ.get("ALERT_LAYOUTS", "").
 # A layout whose bedroom count is unknown always alerts, so nothing is missed.
 ALERT_BEDROOMS = {int(s) for s in os.environ.get("ALERT_BEDROOMS", "").split(",") if s.strip().isdigit()}
 ALERT_PRIORITY = int(os.environ.get("ALERT_PRIORITY") or 4)  # ntfy: 3 default, 4 high, 5 urgent
+# Bedroom counts whose alerts are sent as urgent (priority 5), e.g. "2". Empty = none.
+URGENT_BEDROOMS = {int(s) for s in os.environ.get("URGENT_BEDROOMS", "").split(",") if s.strip().isdigit()}
 GONE_AFTER_CHECKS = int(os.environ.get("GONE_AFTER_CHECKS") or 3)
 FAIL_ALERT_AFTER = timedelta(hours=float(os.environ.get("FAIL_ALERT_AFTER_HOURS") or 2))
 REPO = os.environ.get("GITHUB_REPOSITORY", "")  # set by GitHub Actions, e.g. "owner/repo"
@@ -423,7 +425,8 @@ def build_alerts(snap: Snapshot, fresh: list[str], relisted: set[str],
             "message": "\n".join(body),
             "click": one["url"] if one else plan_url(p),
             "buttons": [b for b in buttons if b[1]],
-            "priority": ALERT_PRIORITY,
+            "priority": 5 if beds in URGENT_BEDROOMS else ALERT_PRIORITY,
+            "tags": ["rotating_light", "house"] if beds in URGENT_BEDROOMS else ["house"],
             "queued": now,
         })
     return alerts

@@ -61,6 +61,8 @@ In `.github/workflows/watch.yml`:
   apartments, including in layouts that have never been listed before. `""` means all.
 - `ALERT_LAYOUTS`: only alert for these layouts, e.g. `"B1,B5,C2T"`. Empty means all.
   AVAILABILITY.md always lists everything.
+- `URGENT_BEDROOMS`: alerts for these bedroom counts are sent as urgent (priority 5, with a 🚨).
+  Set to `"2"`.
 - `ALERT_PRIORITY`: `4` (high, the default) or `5` (urgent: on Android, a longer vibration
   and a pop-over).
 

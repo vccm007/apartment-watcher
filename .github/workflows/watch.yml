@@ -39,6 +39,7 @@ jobs:
           ALERT_BEDROOMS: "1,2"    # only alert for 1- and 2-bedroom apartments ("" = all)
           ALERT_LAYOUTS: ""        # e.g. "B1,B5" to only get alerts for those layouts ("" = all)
           ALERT_PRIORITY: "4"      # ntfy priority: 4 = high, 5 = urgent
+          URGENT_BEDROOMS: "2"     # 2-bedroom alerts are sent as urgent ("" = none)
         run: python watch.py
 
       - name: Send test alert

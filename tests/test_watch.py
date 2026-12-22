@@ -373,6 +373,14 @@ class WatchTest(unittest.TestCase):
         [a] = self.take()
         self.assertEqual(a["title"], "New layout at Reveal on the Lake: B9")
 
+    def test_urgent_bedrooms(self):
+        self.baseline(without([apts("A1")[0], apts("B2T")[0]]))
+        with mock.patch.object(watch, "URGENT_BEDROOMS", {2}):
+            self.run_with()
+        by_layout = {("B2T" if "B2T" in a["title"] else "A1"): a for a in self.take()}
+        self.assertEqual(by_layout["B2T"]["priority"], 5)
+        self.assertEqual(by_layout["A1"]["priority"], 4)
+
     def test_apartment_with_unknown_layout_still_alerts(self):
         self.baseline()
         data = copy.deepcopy(FIXTURE)
