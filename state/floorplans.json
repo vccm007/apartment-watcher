@@ -235,10 +235,9 @@
       "first_seen": "2026-12-21T07:24:28+00:00",
       "floorplan": "A7T",
       "floorplan_id": "7",
-      "listed": true,
+      "last_listed": "2026-12-23T03:15:21+00:00",
+      "listed": false,
       "listed_since": "2026-12-21T07:24:28+00:00",
-      "missing_checks": 2,
-      "missing_since": "2026-12-23T03:15:21+00:00",
       "rent": 1431,
       "special": "1 month free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-a9b19565dd31a6fb66c27641ea225483/"
