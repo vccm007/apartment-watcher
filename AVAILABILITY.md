@@ -1,6 +1,6 @@
 # Reveal on the Lake: available apartments
 
-Last change Tue Dec 22, 7:15 PM CST · 41 apartments in 9 layouts · [floor plans page](https://revealonthelake.com/floorplans/)
+Last change Tue Dec 22, 9:15 PM CST · 40 apartments in 9 layouts · [floor plans page](https://revealonthelake.com/floorplans/)
 
 Checked about every 5 minutes; this page only changes when the listings do.
 
@@ -12,7 +12,7 @@ Checked about every 5 minutes; this page only changes when the listings do.
 | [A5T](#a5t) | 1 bd / 1 ba | 747 | $1,360-$1,371 | 2 |
 | [A2](#a2) | 1 bd / 1 ba | 768 | $1,297-$1,482 | 18 |
 | [A3](#a3) | 1 bd / 1 ba | 786 | $1,392-$1,522 | 5 |
-| [A7T](#a7t) | 1 bd / 1 ba | 792 | $1,431-$1,570 | 4 |
+| [A7T](#a7t) | 1 bd / 1 ba | 792 | $1,431-$1,570 | 3 |
 | [B1](#b1) | 2 bd / 2 ba | 1,015 | $1,674-$1,902 | 4 |
 | [B2T](#b2t) | 2 bd / 1 ba | 1,042 | $1,840 | 1 |
 | [B5](#b5) | 2 bd / 2 ba | 1,247 | $1,998-$2,217 | 2 |
@@ -76,12 +76,11 @@ Checked about every 5 minutes; this page only changes when the listings do.
 
 ## A7T
 
-1 bd / 1 ba · 792 sq ft · $1,431-$1,570 · 4 apartments · [layout page](https://revealonthelake.com/floorplans/a7t/)
+1 bd / 1 ba · 792 sq ft · $1,431-$1,570 · 3 apartments · [layout page](https://revealonthelake.com/floorplans/a7t/)
 
 | Apartment | Building | Rent | Move-in | Special | Listed since |
 |---|---|---|---|---|---|
 | [#11005](https://revealonthelake.com/floorplans/unit-c1c186688cc09388b5a04aece5201d09/) | 11 | $1,431 | Now | 1 month free on 12 to 15 month leases | ≤ Dec 21 |
-| [#13002](https://revealonthelake.com/floorplans/unit-a9b19565dd31a6fb66c27641ea225483/) | 13 | $1,431 | Now | 1 month free on 12 to 15 month leases | ≤ Dec 21 |
 | [#3002](https://revealonthelake.com/floorplans/unit-b9c93afeb93e876f45623d38fbe311e0/) | 3 | $1,446 | Now | 1 month free on 12 to 15 month leases | ≤ Dec 21 |
 | [#3005](https://revealonthelake.com/floorplans/unit-a12cee151746874fe684e5f43912ad67/) | 3 | $1,570 | Dec 23 | 1 month free on 12 to 15 month leases | ≤ Dec 21 |
 
