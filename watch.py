@@ -372,7 +372,7 @@ def write_report(state: dict, snap: Snapshot, now: datetime) -> None:
         f"# {PROPERTY_NAME}: available apartments\n\n"
         f"Last change {fmt_local(state['report_updated'], '%a %b %-d, %-I:%M %p %Z')} · "
         f"{n_units} apartments in {n_plans} layouts · [floor plans page]({PAGE_URL})\n\n"
-        "Checked about every 5 minutes; this page only changes when the listings do.\n\n"
+        "Checked about every 10 minutes; this page only changes when the listings do.\n\n"
     )
     REPORT_FILE.write_text(header + body)
 

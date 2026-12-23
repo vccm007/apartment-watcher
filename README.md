@@ -48,8 +48,9 @@ You may also rarely get: *watcher can't read the site* (checks failing for 2+ ho
    records what's listed without alerting. Tick **Also send a test alert to your phone** to
    check that alerts arrive.
 
-It checks every 5 minutes, GitHub's fastest schedule. Public repositories get GitHub Actions
-minutes free.
+It checks about every 10 minutes. The main trigger is an external cron-job.org job that starts
+the workflow every 10 minutes; GitHub's own schedule is a backup (GitHub often delays it to about
+hourly). Public repositories get GitHub Actions minutes free.
 
 ## Settings
 

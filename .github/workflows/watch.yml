@@ -2,7 +2,7 @@ name: Watch floor plans
 
 on:
   schedule:
-    - cron: "2-59/5 * * * *"  # every 5 minutes (:02, :07, ...), GitHub's fastest; runs can start late
+    - cron: "2-59/10 * * * *" # backup: every 10 minutes (GitHub often runs it only hourly); cron-job.org is the main trigger
   workflow_dispatch:          # run by hand: Actions tab -> Watch floor plans -> Run workflow
     inputs:
       send_test_alert:
@@ -47,7 +47,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          python -c "import notify; notify.send('Test alert: apartment watcher', 'Alerts from GitHub reach your phone. Checking every 5 minutes.', 'https://github.com/${{ github.repository }}/blob/main/AVAILABILITY.md', 4, [('All availability', 'https://github.com/${{ github.repository }}/blob/main/AVAILABILITY.md')])"
+          python -c "import notify; notify.send('Test alert: apartment watcher', 'Alerts from GitHub reach your phone. Checking about every 10 minutes.', 'https://github.com/${{ github.repository }}/blob/main/AVAILABILITY.md', 4, [('All availability', 'https://github.com/${{ github.repository }}/blob/main/AVAILABILITY.md')])"
 
       - name: Save state
         if: always()
