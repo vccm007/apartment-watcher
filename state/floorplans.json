@@ -54,7 +54,7 @@
       "title": "C2T"
     },
     "2": {
-      "available_units": 18,
+      "available_units": 19,
       "bathrooms": "1",
       "bedrooms": 1,
       "first_seen": "2026-12-21T07:09:27+00:00",
@@ -119,8 +119,8 @@
       "title": "B2T"
     }
   },
-  "report_hash": "a1b5c53265aa41b3",
-  "report_updated": "2026-12-23T13:15:18+00:00",
+  "report_hash": "10acdd17b48f6c88",
+  "report_updated": "2026-12-23T17:20:46+00:00",
   "units": {
     "10202": {
       "apartment": "10202",
@@ -422,6 +422,20 @@
       "rent": 1477,
       "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-7819e3537f8815f1e303aaa15d0a880a/"
+    },
+    "33105": {
+      "apartment": "33105",
+      "available": "Mar 05",
+      "bedrooms": 1,
+      "building": "33",
+      "first_seen": "2026-12-23T17:20:46+00:00",
+      "floorplan": "A2",
+      "floorplan_id": "2",
+      "listed": true,
+      "listed_since": "2026-12-23T17:20:46+00:00",
+      "rent": 1477,
+      "special": "6 weeks free on 12 to 15 month leases",
+      "url": "https://revealonthelake.com/floorplans/unit-2c81ac7edb4e8834fc7ce05f83d8e946/"
     },
     "33408": {
       "apartment": "33408",
