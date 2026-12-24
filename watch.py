@@ -56,6 +56,9 @@ ALERT_PRIORITY = int(os.environ.get("ALERT_PRIORITY") or 4)  # ntfy: 3 default, 
 # Bedroom counts whose alerts are sent as urgent (priority 5), e.g. "2". Empty = none.
 URGENT_BEDROOMS = {int(s) for s in os.environ.get("URGENT_BEDROOMS", "").split(",") if s.strip().isdigit()}
 GONE_AFTER_CHECKS = int(os.environ.get("GONE_AFTER_CHECKS") or 3)
+# Re-send each new-apartment alert once, this many minutes later (on the next check), in case a
+# phone push was missed. Skipped if the apartments are gone by then. 0 = no reminders.
+REMIND_AFTER = timedelta(minutes=float(os.environ.get("REMIND_AFTER_MINUTES") or 9))
 FAIL_ALERT_AFTER = timedelta(hours=float(os.environ.get("FAIL_ALERT_AFTER_HOURS") or 2))
 REPO = os.environ.get("GITHUB_REPOSITORY", "")  # set by GitHub Actions, e.g. "owner/repo"
 
@@ -428,30 +431,56 @@ def build_alerts(snap: Snapshot, fresh: list[str], relisted: set[str],
             "priority": 5 if beds in URGENT_BEDROOMS else ALERT_PRIORITY,
             "tags": ["rotating_light", "house"] if beds in URGENT_BEDROOMS else ["house"],
             "queued": now,
+            "keys": keys,
         })
     return alerts
 
 
+def _due(a: dict, now_dt: datetime) -> bool:
+    return not a.get("not_before") or datetime.fromisoformat(a["not_before"]) <= now_dt
+
+
 def deliver(state: dict, now_dt: datetime) -> bool:
-    """Send queued alerts in order. Returns False if an alert has been stuck for 30+ minutes."""
-    pending = state.get("pending_alerts") or []
-    while pending:
-        a = pending[0]
+    """Send queued alerts that are due, in order.
+
+    After a new-apartment alert is sent, a one-time reminder copy is queued for the next
+    check. Returns False if a due alert has been stuck for 30+ minutes.
+    """
+    now = now_dt.isoformat(timespec="seconds")
+    todo = list(state.get("pending_alerts") or [])
+    kept: list[dict] = []
+    stuck = False
+    while todo:
+        a = todo.pop(0)
+        if stuck or not _due(a, now_dt):
+            kept.append(a)
+            continue
+        if a.get("reminder") and a.get("keys") and not any(
+                state.get("units", {}).get(k, {}).get("listed") for k in a["keys"]):
+            print(f"  reminder dropped (apartments no longer listed): {a['title']}")
+            state["pending_alerts"] = kept + todo
+            save_state(state)
+            continue
         try:
             notify.send(a["title"], a["message"], a.get("click"), a.get("priority", ALERT_PRIORITY),
                         [tuple(b) for b in a.get("buttons", [])], a.get("tags"))
         except notify.NotifyError as exc:
-            print(f"::error::Could not deliver {len(pending)} alert(s), will retry next check: {exc}")
-            break
-        pending.pop(0)
+            print(f"::error::Could not deliver alert(s), will retry next check: {exc}")
+            stuck = True
+            kept.append(a)
+            continue
+        if a.get("keys") and not a.get("reminder") and REMIND_AFTER > timedelta(0):
+            kept.append({**a, "title": f"Reminder: {a['title']}", "reminder": True, "queued": now,
+                         "not_before": (now_dt + REMIND_AFTER).isoformat(timespec="seconds")})
+        state["pending_alerts"] = kept + todo
         save_state(state)  # so a crash right after can't re-send what was already sent
-    if pending:
-        state["pending_alerts"] = pending[-MAX_PENDING:]
+    if kept:
+        state["pending_alerts"] = kept[-MAX_PENDING:]
     else:
         state.pop("pending_alerts", None)
     save_state(state)
-    oldest = min((datetime.fromisoformat(a["queued"]) for a in pending), default=now_dt)
-    return now_dt - oldest < timedelta(minutes=30)
+    overdue = [datetime.fromisoformat(a["queued"]) for a in kept if _due(a, now_dt)]
+    return now_dt - min(overdue, default=now_dt) < timedelta(minutes=30)
 
 
 def queue(state: dict, alerts: list[dict]) -> None:

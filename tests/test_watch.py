@@ -55,6 +55,7 @@ class WatchTest(unittest.TestCase):
             mock.patch.object(watch, "REPO", "owner/repo"),
             mock.patch.object(watch.notify, "send", side_effect=self._send),
             mock.patch.object(watch.time, "sleep"),  # retries don't actually wait in tests
+            mock.patch.object(watch, "REMIND_AFTER", timedelta(0)),  # reminders have their own tests
         ]
         for p in self.patches:
             p.start()
@@ -380,6 +381,44 @@ class WatchTest(unittest.TestCase):
         by_layout = {("B2T" if "B2T" in a["title"] else "A1"): a for a in self.take()}
         self.assertEqual(by_layout["B2T"]["priority"], 5)
         self.assertEqual(by_layout["A1"]["priority"], 4)
+
+    def test_reminder_sent_once_on_next_check(self):
+        target = apts("B1")[0]
+        self.baseline(without([target]))
+        with mock.patch.object(watch, "REMIND_AFTER", timedelta(minutes=9)):
+            self.run_with()                       # alert
+            [a] = self.take()
+            self.assertEqual(a["title"], f"New apartment in B1: #{target}")
+            self.run_with()                       # +5 min: not due yet
+            self.assertEqual(self.take(), [])
+            self.run_with()                       # +10 min: reminder
+            [r] = self.take()
+            self.assertEqual(r["title"], f"Reminder: New apartment in B1: #{target}")
+            self.assertEqual(r["message"], a["message"])
+            for _ in range(4):                    # and only once
+                self.run_with()
+            self.assertEqual(self.take(), [])
+            self.assertNotIn("pending_alerts", self.state())
+
+    def test_reminder_skipped_if_apartment_gone(self):
+        target = apts("B1")[0]
+        self.baseline(without([target]))
+        with mock.patch.object(watch, "REMIND_AFTER", timedelta(minutes=9)), \
+                mock.patch.object(watch, "GONE_AFTER_CHECKS", 1):
+            self.run_with()
+            self.take()
+            self.run_with(without([target]))      # taken right away
+            self.run_with(without([target]))
+            self.assertEqual(self.take(), [], "no reminder for an apartment that's gone")
+            self.assertNotIn("pending_alerts", self.state())
+
+    def test_reminder_does_not_count_as_stuck(self):
+        target = apts("A1")[0]
+        self.baseline(without([target]))
+        with mock.patch.object(watch, "REMIND_AFTER", timedelta(hours=2)):
+            self.assertEqual(self.run_with(), 0)
+            for _ in range(8):  # 40 minutes with a not-yet-due reminder queued
+                self.assertEqual(self.run_with(), 0)
 
     def test_apartment_with_unknown_layout_still_alerts(self):
         self.baseline()

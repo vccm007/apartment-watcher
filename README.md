@@ -64,6 +64,9 @@ In `.github/workflows/watch.yml`:
   AVAILABILITY.md always lists everything.
 - `URGENT_BEDROOMS`: alerts for these bedroom counts are sent as urgent (priority 5, with a 🚨).
   Set to `"2"`.
+- `REMIND_AFTER_MINUTES`: each new-apartment alert is sent once more, marked "Reminder:", on the
+  check after this many minutes, in case a phone push was missed. Skipped if the apartment is
+  already gone. `"0"` turns reminders off.
 - `ALERT_PRIORITY`: `4` (high, the default) or `5` (urgent: on Android, a longer vibration
   and a pop-over).
 
