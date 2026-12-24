@@ -1,6 +1,6 @@
 # Reveal on the Lake: available apartments
 
-Last change Wed Dec 23, 7:30 PM CST · 40 apartments in 9 layouts · [floor plans page](https://revealonthelake.com/floorplans/)
+Last change Thu Dec 24, 7:10 AM CST · 40 apartments in 9 layouts · [floor plans page](https://revealonthelake.com/floorplans/)
 
 Checked about every 10 minutes; this page only changes when the listings do.
 
@@ -91,7 +91,7 @@ Checked about every 10 minutes; this page only changes when the listings do.
 | Apartment | Building | Rent | Move-in | Special | Listed since |
 |---|---|---|---|---|---|
 | [#5312](https://revealonthelake.com/floorplans/unit-dd698b3343a69236532254a6026f6c2a/) | 5 | $1,674 | Dec 25 | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
-| [#5102](https://revealonthelake.com/floorplans/unit-617a68cb64acd5cf109a2c48abe605d4/) | 5 | $1,754 | Dec 24 | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
+| [#5102](https://revealonthelake.com/floorplans/unit-617a68cb64acd5cf109a2c48abe605d4/) | 5 | $1,754 | Now | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
 | [#5101](https://revealonthelake.com/floorplans/unit-2210c5bdb484f130eadb0caf40eed56e/) | 5 | $1,862 | Feb 15 | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
 | [#5301](https://revealonthelake.com/floorplans/unit-182bb6aff9599b9118eadccd4a568906/) | 5 | $1,902 | Now | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
 

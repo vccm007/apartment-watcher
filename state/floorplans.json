@@ -1,5 +1,4 @@
 {
-  "failing_since": "2026-12-24T13:00:26+00:00",
   "plans": {
     "1": {
       "available_units": 3,
@@ -119,8 +118,8 @@
       "title": "B2T"
     }
   },
-  "report_hash": "b7316d731379bc25",
-  "report_updated": "2026-12-24T01:30:25+00:00",
+  "report_hash": "da42b8c2f3e51f5c",
+  "report_updated": "2026-12-24T13:10:22+00:00",
   "units": {
     "10202": {
       "apartment": "10202",
@@ -560,7 +559,7 @@
     },
     "5102": {
       "apartment": "5102",
-      "available": "Dec 24",
+      "available": "Now",
       "baseline": true,
       "bedrooms": 2,
       "building": "5",
