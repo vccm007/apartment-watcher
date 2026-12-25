@@ -1,5 +1,4 @@
 {
-  "failing_since": "2026-12-25T13:10:41+00:00",
   "plans": {
     "1": {
       "available_units": 3,
@@ -34,8 +33,8 @@
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
-      "rent_max": 2211,
-      "rent_min": 1993,
+      "rent_max": 2208,
+      "rent_min": 1990,
       "slug": "b5",
       "square_feet": 1247,
       "title": "B5"
@@ -87,7 +86,7 @@
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
       "rent_max": 1446,
-      "rent_min": 1425,
+      "rent_min": 1422,
       "slug": "a5t",
       "square_feet": 747,
       "title": "A5T"
@@ -119,8 +118,8 @@
       "title": "B2T"
     }
   },
-  "report_hash": "a059160bfd5e2480",
-  "report_updated": "2026-12-25T01:19:33+00:00",
+  "report_hash": "fdbf8915a299df64",
+  "report_updated": "2026-12-25T13:30:23+00:00",
   "units": {
     "10202": {
       "apartment": "10202",
@@ -163,7 +162,7 @@
       "floorplan_id": "2",
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
-      "rent": 1409,
+      "rent": 1407,
       "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-4e22bc3e6fc87b8bd4a983e24fcf887f/"
     },
@@ -270,7 +269,7 @@
       "floorplan_id": "2",
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
-      "rent": 1310,
+      "rent": 1307,
       "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-80aebd68321ffdff3403159d81b6aaca/"
     },
@@ -449,7 +448,7 @@
       "floorplan_id": "2",
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
-      "rent": 1350,
+      "rent": 1347,
       "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-0d6dd9155bc6c725edf1b51888d897fa/"
     },
@@ -494,7 +493,7 @@
       "floorplan_id": "2",
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
-      "rent": 1464,
+      "rent": 1461,
       "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-37550050996420802d0ebcb9dd99abda/"
     },
@@ -509,7 +508,7 @@
       "floorplan_id": "2",
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
-      "rent": 1382,
+      "rent": 1379,
       "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-c2bf43fb5dd77a40dc9a7e5e93403ad1/"
     },
@@ -539,7 +538,7 @@
       "floorplan_id": "5",
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
-      "rent": 1425,
+      "rent": 1422,
       "special": "1 month free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-b6e87c77509d54bdd596d5695da2d59e/"
     },
@@ -584,7 +583,7 @@
       "floorplan_id": "12",
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
-      "rent": 2211,
+      "rent": 2208,
       "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-d2489deef842ca8c56ec921e6e34b235/"
     },
@@ -614,13 +613,13 @@
       "floorplan_id": "12",
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
-      "rent": 1993,
+      "rent": 1990,
       "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-61bae66906e904c7ea6a8c05d3506364/"
     },
     "5312": {
       "apartment": "5312",
-      "available": "Dec 25",
+      "available": "Now",
       "baseline": true,
       "bedrooms": 2,
       "building": "5",
@@ -734,7 +733,7 @@
       "floorplan_id": "2",
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
-      "rent": 1432,
+      "rent": 1429,
       "special": "6 weeks free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-0da214acddf626dd7c29cede82aee8aa/"
     },
