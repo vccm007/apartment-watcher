@@ -1,6 +1,6 @@
 # Reveal on the Lake: available apartments
 
-Last change Thu Dec 24, 3:20 PM CST · 40 apartments in 9 layouts · [floor plans page](https://revealonthelake.com/floorplans/)
+Last change Thu Dec 24, 7:19 PM CST · 40 apartments in 9 layouts · [floor plans page](https://revealonthelake.com/floorplans/)
 
 Checked about every 10 minutes; this page only changes when the listings do.
 
@@ -13,7 +13,7 @@ Checked about every 10 minutes; this page only changes when the listings do.
 | [A2](#a2) | 1 bd / 1 ba | 768 | $1,297-$1,482 | 19 |
 | [A3](#a3) | 1 bd / 1 ba | 786 | $1,392-$1,522 | 5 |
 | [A7T](#a7t) | 1 bd / 1 ba | 792 | $1,521-$1,641 | 2 |
-| [B1](#b1) | 2 bd / 2 ba | 1,015 | $1,674-$1,902 | 4 |
+| [B1](#b1) | 2 bd / 2 ba | 1,015 | $1,674-$1,903 | 4 |
 | [B2T](#b2t) | 2 bd / 1 ba | 1,042 | $1,840 | 1 |
 | [B5](#b5) | 2 bd / 2 ba | 1,247 | $1,993-$2,211 | 2 |
 | [C2T](#c2t) | 3 bd / 2 ba | 1,517 | $2,479-$2,544 | 2 |
@@ -86,14 +86,14 @@ Checked about every 10 minutes; this page only changes when the listings do.
 
 ## B1
 
-2 bd / 2 ba · 1,015 sq ft · $1,674-$1,902 · 4 apartments · [layout page](https://revealonthelake.com/floorplans/b1/)
+2 bd / 2 ba · 1,015 sq ft · $1,674-$1,903 · 4 apartments · [layout page](https://revealonthelake.com/floorplans/b1/)
 
 | Apartment | Building | Rent | Move-in | Special | Listed since |
 |---|---|---|---|---|---|
 | [#5312](https://revealonthelake.com/floorplans/unit-dd698b3343a69236532254a6026f6c2a/) | 5 | $1,674 | Dec 25 | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
 | [#5102](https://revealonthelake.com/floorplans/unit-617a68cb64acd5cf109a2c48abe605d4/) | 5 | $1,754 | Now | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
 | [#5101](https://revealonthelake.com/floorplans/unit-2210c5bdb484f130eadb0caf40eed56e/) | 5 | $1,862 | Feb 15 | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
-| [#5301](https://revealonthelake.com/floorplans/unit-182bb6aff9599b9118eadccd4a568906/) | 5 | $1,902 | Now | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
+| [#5301](https://revealonthelake.com/floorplans/unit-182bb6aff9599b9118eadccd4a568906/) | 5 | $1,903 | Now | 6 weeks free on 12 to 15 month leases | ≤ Dec 21 |
 
 ## B2T
 
