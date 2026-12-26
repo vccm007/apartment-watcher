@@ -79,14 +79,14 @@
       "title": "A3"
     },
     "5": {
-      "available_units": 2,
+      "available_units": 1,
       "bathrooms": "1",
       "bedrooms": 1,
       "first_seen": "2026-12-21T07:09:27+00:00",
       "listed": true,
       "listed_since": "2026-12-21T07:09:27+00:00",
       "rent_max": 1446,
-      "rent_min": 1421,
+      "rent_min": 1446,
       "slug": "a5t",
       "square_feet": 747,
       "title": "A5T"
@@ -118,8 +118,8 @@
       "title": "B2T"
     }
   },
-  "report_hash": "b7d03dcfcc694375",
-  "report_updated": "2026-12-26T17:30:24+00:00",
+  "report_hash": "df7a1208f074b6c7",
+  "report_updated": "2026-12-26T23:20:22+00:00",
   "units": {
     "10202": {
       "apartment": "10202",
@@ -538,6 +538,8 @@
       "floorplan_id": "5",
       "listed": true,
       "listed_since": "2026-12-21T07:24:28+00:00",
+      "missing_checks": 1,
+      "missing_since": "2026-12-26T23:20:22+00:00",
       "rent": 1421,
       "special": "1 month free on 12 to 15 month leases",
       "url": "https://revealonthelake.com/floorplans/unit-b6e87c77509d54bdd596d5695da2d59e/"
