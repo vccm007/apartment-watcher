@@ -118,8 +118,8 @@
       "title": "B2T"
     }
   },
-  "report_hash": "df7a1208f074b6c7",
-  "report_updated": "2026-12-26T23:20:22+00:00",
+  "report_hash": "ec75cb23b3794993",
+  "report_updated": "2026-12-27T01:20:20+00:00",
   "units": {
     "10202": {
       "apartment": "10202",
@@ -275,7 +275,7 @@
     },
     "1306": {
       "apartment": "1306",
-      "available": "Jan 18",
+      "available": "Jan 19",
       "baseline": true,
       "bedrooms": 1,
       "building": "1",
